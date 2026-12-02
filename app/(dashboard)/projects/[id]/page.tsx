@@ -64,13 +64,13 @@ const Page = () => {
         {/* Milestone Cards */}
 
         <ul className="flex w-full flex-col items-center">
-          <li>
+          <li className="w-[95%]">
             <MilestoneCard />
           </li>
-          <li>
+          <li className="w-[95%]">
             <MilestoneCard />
           </li>
-          <li>
+          <li className="w-[95%]">
             <MilestoneCard />
           </li>
         </ul>
@@ -99,22 +99,22 @@ const Page = () => {
 
           {/* payments */}
           <ul className="mt-8 flex flex-col items-center gap-2">
-            <li>
+            <li className="w-[95%]">
               <ResourceItem
                 title="MVP Builds"
-                description="Finish before the give me atep by step instruction on hw to build this n8n automation ,iclude what node to use what to name"
+                description="$324"
               />
             </li>
-            <li>
+            <li className="w-[95%]">
               <ResourceItem
                 title="MVP Builds"
-                description="Finish before the give me atep by step instruction on hw to build this n8n automation ,iclude what node to use what to name"
+                description="$324"
               />
             </li>
-            <li>
+            <li className="w-[95%]">
               <ResourceItem
                 title="MVP Builds"
-                description="Finish before the give me atep by step instruction on hw to build this n8n automation ,iclude what node to use what to name"
+                description="$324"
               />
             </li>
           </ul>
@@ -140,20 +140,20 @@ const Page = () => {
           </TitleButton>
 
           {/* updates list */}
-          <ul className="mt-8 flex flex-col items-center gap-2">
-            <li>
+          <ul className="mt-8 flex w-full flex-col items-center gap-2">
+            <li className="w-[95%]">
               <ResourceItem
                 title="MVP Builds"
                 description="Finish before the give me atep by step instruction on hw to build this n8n automation ,iclude what node to use what to name"
               />
             </li>
-            <li>
+            <li className="w-[95%]">
               <ResourceItem
                 title="MVP Builds"
                 description="Finish before the give me atep by step instruction on hw to build this n8n automation ,iclude what node to use what to name"
               />
             </li>
-            <li>
+            <li className="w-[95%]">
               <ResourceItem
                 title="MVP Builds"
                 description="Finish before the give me atep by step instruction on hw to build this n8n automation ,iclude what node to use what to name"
@@ -166,13 +166,11 @@ const Page = () => {
       {/* client portal */}
       <section className="flex w-full flex-col items-center gap-8">
         {/* Header */}
-        <TitleButton title="Client Portal">
-
-        </TitleButton>
+        <TitleButton title="Client Portal"></TitleButton>
 
         {/* create Link */}
 
-        <Button className='rounded-sm px-6 py-3 '>New Portal</Button>
+        <Button className="rounded-sm px-6 py-3">New Portal</Button>
       </section>
     </div>
   )

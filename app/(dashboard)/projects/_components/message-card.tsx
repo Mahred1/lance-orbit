@@ -1,6 +1,6 @@
 "use client"
 
-import Image from "next/image"
+import { X } from "lucide-react"
 import { useState } from "react"
 
 type MessageCardProps = {
@@ -19,7 +19,7 @@ const MessageCard = ({
   if (dismissed) return null
 
   return (
-    <section className="relative h-fit w-full max-w-200 overflow-clip rounded-[16px] border-[1.5px] border-solid border-gray-200 bg-gray-100 px-6 pt-4 pb-6">
+    <section className="relative drop-shadow-xs m-auto h-fit w-full max-w-230 overflow-clip rounded-[16px] border-[1.5px] border-solid border-gray-200 bg-gray-100 px-8 pt-6 pb-6">
       <button
         type="button"
         aria-label="Dismiss message"
@@ -29,14 +29,14 @@ const MessageCard = ({
         }}
         className="absolute top-2 right-4 size-6 cursor-pointer"
       >
-        <Image src="/xbox-x.svg" alt="" width={20} height={20} />
+        <X className="size-5 stroke-gray-500" />
       </button>
 
-      <h2 className="mb-1.5 text-lo-lg leading-9 font-medium text-black">
+      <h2 className="mb-2 text-lo-xl leading-9 font-medium text-black">
         {title}
       </h2>
 
-      <p className="text-lo-sm leading-6 text-gray-600">{message}</p>
+      <p className="text-lo-md font-light leading-6 text-gray-600">{message}</p>
     </section>
   )
 }
