@@ -81,7 +81,7 @@ model Client {
   name String
   email String
   projects Project[]
-  invoices invoice[]
+  invoices Invoice[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -103,8 +103,8 @@ model Project {
   clientId Int @unique
   client Client @relation(fields: [clientId],references: [id])
   updates projectUpdate[]
-  messages message[]
-  invoice invoice?
+  messages Message[]
+  invoice Invoice?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -121,7 +121,7 @@ model projectUpdate {
   updatedAt DateTime @updatedAt
 }
 
-model message {
+model Message {
   id Int @id @default(autoincrement())
   title String
   description String
@@ -132,7 +132,7 @@ model message {
   updatedAt DateTime @updatedAt
 }
 
-model invoice {
+model Invoice {
   id Int @id @default(autoincrement())
   amount Int
   currency String @db.VarChar(3)
