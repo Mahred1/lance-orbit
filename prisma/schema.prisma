@@ -138,6 +138,13 @@ model Message {
   updatedAt DateTime @updatedAt
 }
 
+enum PaymentMethod {
+  CASH
+  BANK_TRANSFER
+  CREDIT_CARD
+  MOBILE_MONEY
+  OTHER
+}
 model Invoice {
   id String @id @default(cuid())
   amount Int
@@ -145,6 +152,7 @@ model Invoice {
   issuedDate DateTime @default(now())
   dueDate DateTime
   clientId String
+  paymentMethod PaymentMethod @default(BANK_TRANSFER)
   payments Payment[]
   client Client @relation(fields: [clientId],references: [id])
   projectId String
