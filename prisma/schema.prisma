@@ -100,6 +100,7 @@ model Milestone {
 model Project {
   id String @id @default(cuid())
   name String
+  budget Budget?
   owner User @relation(fields: [ownerId],references: [id])
   ownerId String @unique
   clientId String @unique
@@ -138,11 +139,20 @@ model Message {
 model Invoice {
   id String @id @default(cuid())
   amount Int
-  currency String @db.VarChar(3)
+  currency String @db.VarChar(3) 
   issuedDate DateTime @default(now())
   dueDate DateTime
   clientId String
   client Client @relation(fields: [clientId],references: [id])
   projectId String
+  project Project @relation(fields: [projectId],references: [id])
+}
+
+model Budget {
+  id String @id @default(cuid())
+  totalAmount Int
+  currency String @db.VarChar(3) 
+  paymentMethod String
+  projectId String @unique
   project Project @relation(fields: [projectId],references: [id])
 }
