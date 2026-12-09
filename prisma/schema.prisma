@@ -91,6 +91,8 @@ model Milestone {
   title String
   description String
   done Boolean
+  projectId String @unique
+  project Project @relation(fields: [projectId],references: [id])
   createdAt DateTime @default(now())
   uodatedAt DateTime @updatedAt
 }
@@ -104,7 +106,8 @@ model Project {
   client Client @relation(fields: [clientId],references: [id])
   updates projectUpdate[]
   messages Message[]
-  invoice Invoice?
+  invoice Invoice[]
+  milestones Milestone[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -136,10 +139,10 @@ model Invoice {
   id String @id @default(cuid())
   amount Int
   currency String @db.VarChar(3)
-  issuedDate DateTime
+  issuedDate DateTime @default(now())
   dueDate DateTime
-  clientId String @unique
+  clientId String
   client Client @relation(fields: [clientId],references: [id])
-  projectId String @unique
+  projectId String
   project Project @relation(fields: [projectId],references: [id])
 }
