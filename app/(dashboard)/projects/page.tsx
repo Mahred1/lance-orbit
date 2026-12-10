@@ -38,7 +38,52 @@ const page = async () => {
       </SearchFilter>
 
       {/* Projects */}
-      <section>
+      <section className=" min-w-full h-fit place-items-center  grid  auto-rows-fr gap-x-6 gap-y-4  grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))]">
+        <ProjectCard
+          title="Market Reaserch"
+          description="Local competitor reaserch for the comming launch"
+          image="/project image.jpg"
+          progressValue={74}
+          clientLink={''}
+          clientName="Arnold Kart"
+          date={new Date('11/2/2026')}
+        ></ProjectCard>
+        <ProjectCard
+          title="Market Reaserch"
+          description="Local competitor reaserch for the comming launch"
+          image="/project image.jpg"
+          progressValue={74}
+          clientLink={''}
+          clientName="Arnold Kart"
+          date={new Date('11/2/2026')}
+        ></ProjectCard>
+        <ProjectCard
+          title="Market Reaserch"
+          description="Local competitor reaserch for the comming launch"
+          image="/project image.jpg"
+          progressValue={74}
+          clientLink={''}
+          clientName="Arnold Kart"
+          date={new Date('11/2/2026')}
+        ></ProjectCard>
+        <ProjectCard
+          title="Market Reaserch"
+          description="Local competitor reaserch for the comming launch"
+          image="/project image.jpg"
+          progressValue={74}
+          clientLink={''}
+          clientName="Arnold Kart"
+          date={new Date('11/2/2026')}
+        ></ProjectCard>
+        <ProjectCard
+          title="Market Reaserch"
+          description="Local competitor reaserch for the comming launch"
+          image="/project image.jpg"
+          progressValue={74}
+          clientLink={''}
+          clientName="Arnold Kart"
+          date={new Date('11/2/2026')}
+        ></ProjectCard>
         <ProjectCard
           title="Market Reaserch"
           description="Local competitor reaserch for the comming launch"

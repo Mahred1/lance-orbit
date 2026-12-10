@@ -30,7 +30,7 @@ const ProjectCard = ({
 }: ProjectCardProps) => {
   return (
   
-     <div className="w-70 overflow-clip relative rounded-md border-[1.5px] border-gray-200 bg-gray-100 drop-shadow-sm">
+     <div className="w-full max-w-[22rem]   overflow-clip relative rounded-md border-[1.5px] border-gray-200 bg-gray-100 drop-shadow-sm">
       {/* overlay */}
       <Link href={ROUTES.PROJECT_DETAIL('1')} className=" min-w-full min-h-full absolute top-0 left-0 z-1 "/>
       {/* image */}
@@ -46,9 +46,9 @@ const ProjectCard = ({
       <div className="flex flex-col gap-6 p-3.5 pt-2">
         {/* header and support */}
         <div className="flex flex-col gap-1">
-          {title}
-          <h2 className="text-lo-lg font-semibold"></h2>
-          <p className="text-lo-xs text-gray-500">{description}</p>
+          
+          <h2 className="text-lo-lg font-semibold">{title}</h2>
+          <p className="text-lo-sm text-gray-500">{description}</p>
         </div>
 
         <div className="flex flex-col gap-5">
