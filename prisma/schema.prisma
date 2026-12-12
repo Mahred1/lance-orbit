@@ -94,7 +94,7 @@ model Milestone {
   projectId String
   project Project @relation(fields: [projectId],references: [id])
   createdAt DateTime @default(now())
-  uodatedAt DateTime @updatedAt
+  updatedAt DateTime? @updatedAt
 }
 
 model Project {
