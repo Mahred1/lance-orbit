@@ -2,7 +2,7 @@ import React from "react"
 
 type DasboardCardType = {
   title?: string
-  value?: string
+  value?: number
   metricValue?: string
   metricDesc?: string
   metricUnit?: string
@@ -10,8 +10,8 @@ type DasboardCardType = {
 
 const DashboardCard = ({
   title = "",
-  value = "",
-  metricValue = "",
+  value = 0,
+  metricValue = "",//for the descrptive metric/description under the value
   metricDesc = "",
   metricUnit = "",
 }: DasboardCardType) => {

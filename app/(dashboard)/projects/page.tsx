@@ -7,13 +7,17 @@ import { ROUTES } from "@/app/constants/routes"
 import { requireAuth } from "@/lib/dal"
 import { getProjects } from "@/app/data/projects/get-projects"
 import { calculateProjectProgress } from "./utils/calculate-progress"
+import { calculateCompleted } from "./utils/calculate-completed"
 
 const page = async () => {
   await requireAuth()
 
   const projects = await getProjects()
 
-  console.log(projects)
+  const completedProjects = calculateCompleted(projects)
+  const totalProjects = projects.length
+  const activeProjects = totalProjects - completedProjects
+
   return (
     <div className="flex flex-col items-start gap-8 px-8">
       {/* Header */}
@@ -23,17 +27,17 @@ const page = async () => {
       <section className="flex flex-wrap items-center gap-4">
         <DashboardCard
           title="Total Projects"
-          value="50"
+          value={totalProjects}
           metricDesc="Completed / Uncompleted"
         />
         <DashboardCard
           title="Active Projects"
-          value="43"
+          value={activeProjects}
           metricDesc="Uncompleted Projects"
         />
         <DashboardCard
-          title="Total Projects"
-          value="50"
+          title="Completed Projects"
+          value={completedProjects}
           metricDesc="Completed Projects"
         />
       </section>
@@ -45,22 +49,23 @@ const page = async () => {
       {/* Projects */}
 
       <section className="grid h-fit min-w-full auto-rows-fr grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))] place-items-center gap-x-6 gap-y-4">
-        {projects.map(({ id, name, client, description, createdAt,milestones }) => {
-          console.log(milestones)
-          return (
-            <ProjectCard
-              id={id}
-              title={name}
-              description={description ?? "No Description"}
-              key={id}
-              image="/project image.jpg"
-              progressValue={calculateProjectProgress(milestones)}
-              clientLink={ROUTES.CLIENT_DETAIL(client.name)}
-              clientName={client.name}
-              date={createdAt}
-            ></ProjectCard>
-          )
-        })}
+        {projects.map(
+          ({ id, name, client, description, createdAt, milestones }) => {
+            return (
+              <ProjectCard
+                id={id}
+                title={name}
+                description={description ?? "No Description"}
+                key={id}
+                image="/project image.jpg"
+                progressValue={calculateProjectProgress(milestones)}
+                clientLink={ROUTES.CLIENT_DETAIL(client.name)}
+                clientName={client.name}
+                date={createdAt}
+              ></ProjectCard>
+            )
+          }
+        )}
       </section>
     </div>
   )

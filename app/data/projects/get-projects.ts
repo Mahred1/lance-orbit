@@ -1,28 +1,9 @@
+import { ProjectListItems, projectSelect } from "@/app/types/project.types"
 import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
-import { Prisma } from "@/src/generated/prisma/client"
 import { headers } from "next/headers"
 
-const projectSelect = {
-  id:true,
-  name: true,
-  description: true,
-  createdAt: true,
-  milestones: {
-    select: {
-      done: true,
-    },
-  },
-  client: {
-    select: {
-      name: true,
-    },
-  },
-} satisfies Prisma.ProjectSelect
 
-type ProjectListItems = Prisma.ProjectGetPayload<{
-  select: typeof projectSelect
-}>
 
 export const getProjects = async (): Promise<ProjectListItems[]> => {
   // ge the session
