@@ -6,6 +6,7 @@ import ProjectCard from "./_components/project-card"
 import { ROUTES } from "@/app/constants/routes"
 import { requireAuth } from "@/lib/dal"
 import { getProjects } from "@/app/data/projects/get-projects"
+import { calculateProjectProgress } from "./utils/calculate-progress"
 
 const page = async () => {
   await requireAuth()
@@ -44,7 +45,8 @@ const page = async () => {
       {/* Projects */}
 
       <section className="grid h-fit min-w-full auto-rows-fr grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))] place-items-center gap-x-6 gap-y-4">
-        {projects.map(({ id, name, client, description, createdAt }) => {
+        {projects.map(({ id, name, client, description, createdAt,milestones }) => {
+          console.log(milestones)
           return (
             <ProjectCard
               id={id}
@@ -52,7 +54,7 @@ const page = async () => {
               description={description ?? "No Description"}
               key={id}
               image="/project image.jpg"
-              progressValue={43}
+              progressValue={calculateProjectProgress(milestones)}
               clientLink={ROUTES.CLIENT_DETAIL(client.name)}
               clientName={client.name}
               date={createdAt}
