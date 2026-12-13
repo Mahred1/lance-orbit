@@ -20,6 +20,9 @@ export const getProjects = async (): Promise<ProjectListItems[]> => {
     where: {
       ownerId: session?.user.id,
     },
+    orderBy:{
+      createdAt:'desc'
+    }
   })
 
   return projects
