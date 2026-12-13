@@ -6,6 +6,7 @@ export const ROUTES = {
   PROJECTS: '/projects',
   PROJECT_DETAIL:(projectId:string)=>`/projects/${projectId}`,
   CLIENTS: '/clients',
+  CLIENT_DETAIL: (id:string)=>`clients/${id}`,
   INVOICES: '/invoices',
    SETTING:'/setting',
   SUPPORT:'/support',

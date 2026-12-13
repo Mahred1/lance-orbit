@@ -5,12 +5,16 @@ import SearchFilter from "@/components/ui/search-filter"
 import ProjectCard from "./_components/project-card"
 import { ROUTES } from "@/app/constants/routes"
 import { requireAuth } from "@/lib/dal"
+import { getProjects } from "@/app/data/projects/get-projects"
 
 const page = async () => {
-   await requireAuth()
-  
+  await requireAuth()
+
+  const projects = await getProjects()
+
+  console.log(projects)
   return (
-    <div className="items-start flex flex-col gap-8 px-8">
+    <div className="flex flex-col items-start gap-8 px-8">
       {/* Header */}
       <PageHeader>Projects</PageHeader>
 
@@ -38,61 +42,23 @@ const page = async () => {
       </SearchFilter>
 
       {/* Projects */}
-      <section className=" min-w-full h-fit place-items-center  grid  auto-rows-fr gap-x-6 gap-y-4  grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))]">
-        <ProjectCard
-          title="Market Reaserch"
-          description="Local competitor reaserch for the comming launch"
-          image="/project image.jpg"
-          progressValue={74}
-          clientLink={''}
-          clientName="Arnold Kart"
-          date={new Date('11/2/2026')}
-        ></ProjectCard>
-        <ProjectCard
-          title="Market Reaserch"
-          description="Local competitor reaserch for the comming launch"
-          image="/project image.jpg"
-          progressValue={74}
-          clientLink={''}
-          clientName="Arnold Kart"
-          date={new Date('11/2/2026')}
-        ></ProjectCard>
-        <ProjectCard
-          title="Market Reaserch"
-          description="Local competitor reaserch for the comming launch"
-          image="/project image.jpg"
-          progressValue={74}
-          clientLink={''}
-          clientName="Arnold Kart"
-          date={new Date('11/2/2026')}
-        ></ProjectCard>
-        <ProjectCard
-          title="Market Reaserch"
-          description="Local competitor reaserch for the comming launch"
-          image="/project image.jpg"
-          progressValue={74}
-          clientLink={''}
-          clientName="Arnold Kart"
-          date={new Date('11/2/2026')}
-        ></ProjectCard>
-        <ProjectCard
-          title="Market Reaserch"
-          description="Local competitor reaserch for the comming launch"
-          image="/project image.jpg"
-          progressValue={74}
-          clientLink={''}
-          clientName="Arnold Kart"
-          date={new Date('11/2/2026')}
-        ></ProjectCard>
-        <ProjectCard
-          title="Market Reaserch"
-          description="Local competitor reaserch for the comming launch"
-          image="/project image.jpg"
-          progressValue={74}
-          clientLink={''}
-          clientName="Arnold Kart"
-          date={new Date('11/2/2026')}
-        ></ProjectCard>
+
+      <section className="grid h-fit min-w-full auto-rows-fr grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))] place-items-center gap-x-6 gap-y-4">
+        {projects.map(({ id, name, client, description, createdAt }) => {
+          return (
+            <ProjectCard
+              id={id}
+              title={name}
+              description={description ?? "No Description"}
+              key={id}
+              image="/project image.jpg"
+              progressValue={43}
+              clientLink={ROUTES.CLIENT_DETAIL(client.name)}
+              clientName={client.name}
+              date={createdAt}
+            ></ProjectCard>
+          )
+        })}
       </section>
     </div>
   )

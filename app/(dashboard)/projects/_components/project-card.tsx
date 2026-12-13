@@ -10,6 +10,7 @@ import Link from "next/link"
 import React from "react"
 
 type ProjectCardProps = {
+  id:string
   image: string
   title: string
   description: string
@@ -20,6 +21,7 @@ type ProjectCardProps = {
 }
 
 const ProjectCard = ({
+  id,
   image,
   title,
   description,
@@ -30,9 +32,9 @@ const ProjectCard = ({
 }: ProjectCardProps) => {
   return (
   
-     <div className="w-full max-w-[22rem]   overflow-clip relative rounded-md border-[1.5px] border-gray-200 bg-gray-100 drop-shadow-sm">
+     <div className="w-full max-w-88   overflow-clip relative rounded-md border-[1.5px] border-gray-200 bg-gray-100 drop-shadow-sm">
       {/* overlay */}
-      <Link href={ROUTES.PROJECT_DETAIL('1')} className=" min-w-full min-h-full absolute top-0 left-0 z-1 "/>
+      <Link href={ROUTES.PROJECT_DETAIL(id)} className=" min-w-full min-h-full absolute top-0 left-0 z-1 "/>
       {/* image */}
       <div className="relative h-35">
         <Image
