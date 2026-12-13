@@ -11,10 +11,13 @@ import FilterSelect from "@/components/ui/filter-select"
 import ResourceItem from "@/components/ui/resource-item"
 import { Button } from "@/components/ui/button"
 import { requireAuth } from "@/lib/dal"
+import { getMessages } from "@/app/data/project/get-messages"
 
 const Page = async ({params}:{params:Promise<{id:string}>}) => {
   await requireAuth()
-const path =  (await params).id
+  const path = (await params).id
+  const messages = await getMessages(path)
+
   return (
     <div className="flex flex-col items-start gap-8 px-8">
       {/* Breadcrum and Heading */}
@@ -26,8 +29,14 @@ const path =  (await params).id
         <PageHeader>Market Reaserch</PageHeader>
       </div>
 
-      {/* Message card */}
-      <MessageCard message="Finish before the give me atep by step instruction on hw to build this n8n automation ,iclude what node to use what to name it and how to configure it, if there is something i need to do outside of n8n like preparing a g form tell mew clearly, make it easy for a beginner my guy. monthly " />
+      {/* Messages */}
+      <ul className="flex w-full flex-col items-center gap-4">
+        {messages.map(({ id, title, description, pinned }) => (
+          <li key={id} className="w-full">
+            <MessageCard title={title} message={description} pinned={pinned} />
+          </li>
+        ))}
+      </ul>
 
       {/* Milestones Section */}
 

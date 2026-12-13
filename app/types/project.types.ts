@@ -20,3 +20,15 @@ export const projectSelect = {
 export type ProjectListItems = Prisma.ProjectGetPayload<{
   select: typeof projectSelect
 }>
+
+export const messageSelect = {
+  id: true,
+  title: true,
+  description: true,
+  pinned: true,
+  createdAt: true,
+} satisfies Prisma.MessageSelect
+
+export type MessageListItem = Prisma.MessageGetPayload<{
+  select: typeof messageSelect
+}>
