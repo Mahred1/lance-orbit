@@ -1,49 +1,26 @@
-"use client"
-import { ROUTES } from "@/app/constants/routes"
+
 import AddButton from "@/components/ui/add-button"
-import {
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
 import PageHeader from "@/components/ui/page-header"
 import TitleButton from "@/components/ui/title-button"
-import { useRequireAuth } from "@/lib/auth-guards"
 import { Plus } from "lucide-react"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
+import ProjectBreadcrumb from "../_components/project-breadcrumb"
 import MessageCard from "../_components/message-card"
 import MilestoneCard from "../_components/milestone-card"
 import SummaryMetrics from "../_components/summary-metrics"
 import FilterSelect from "@/components/ui/filter-select"
 import ResourceItem from "@/components/ui/resource-item"
 import { Button } from "@/components/ui/button"
+import { requireAuth } from "@/lib/dal"
 
-const Page = () => {
-  useRequireAuth()
-
-  const pathname = usePathname()
+const Page = async ({params}:{params:Promise<{id:string}>}) => {
+  await requireAuth()
+const path =  (await params).id
   return (
     <div className="flex flex-col items-start gap-8 px-8">
       {/* Breadcrum and Heading */}
       <div className="flex flex-col gap-1.5">
         {/* Bread crumb */}
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink render={<Link href={ROUTES.PROJECTS}></Link>}>
-              {pathname.split("/")[1]}
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbLink
-              render={<Link href={ROUTES.PROJECT_DETAIL("1")}></Link>}
-            >
-              {pathname.split("/")[2]}
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-        </BreadcrumbList>
+        <ProjectBreadcrumb  path={path}/>
 
         {/* Header */}
         <PageHeader>Market Reaserch</PageHeader>

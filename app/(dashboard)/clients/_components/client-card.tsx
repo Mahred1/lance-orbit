@@ -79,7 +79,7 @@ const ClientCard = ({
 
           <Button
             type="button"
-            className="h-auto w-full rounded-[4px] bg-black px-8 py-2 text-lo-xs font-normal text-white"
+            className="h-auto w-full rounded-lg bg-black px-8 py-2 text-lo-xs font-normal text-white"
           >
             Add To Project
           </Button>
