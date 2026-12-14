@@ -19,7 +19,7 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
   const project = await getProject(path)
   const messages = project?.messages ?? []
 
-  const budget = project?.budget?.totalAmount ??0
+  const budget = project?.budget?.totalAmount ?? 0
   const paidAmount = project ? calculatePaidAmount(project?.payments) : 0
   const unpaidAmount = budget - paidAmount
 
@@ -101,15 +101,15 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
 
           {/* payments */}
           <ul className="mt-8 flex flex-col items-center gap-2">
-            <li className="w-[95%]">
-              <ResourceItem title="MVP Builds" description="$324" />
-            </li>
-            <li className="w-[95%]">
-              <ResourceItem title="MVP Builds" description="$324" />
-            </li>
-            <li className="w-[95%]">
-              <ResourceItem title="MVP Builds" description="$324" />
-            </li>
+            {project?.payments.map(({ id,currency,amount }) => {
+              return (
+                <li key={id} className="w-[95%]">
+                  <ResourceItem title="MVP Builds" description={`${currency} ${amount}`}/>
+                </li>
+              )
+            })}
+
+            
           </ul>
         </div>
       </section>
