@@ -101,15 +101,16 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
 
           {/* payments */}
           <ul className="mt-8 flex flex-col items-center gap-2">
-            {project?.payments.map(({ id,currency,amount }) => {
+            {project?.payments.map(({ id, currency, amount }) => {
               return (
                 <li key={id} className="w-[95%]">
-                  <ResourceItem title="MVP Builds" description={`${currency} ${amount}`}/>
+                  <ResourceItem
+                    title="MVP Builds"
+                    description={`${currency} ${amount}`}
+                  />
                 </li>
               )
             })}
-
-            
           </ul>
         </div>
       </section>
@@ -134,24 +135,13 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
 
           {/* updates list */}
           <ul className="mt-8 flex w-full flex-col items-center gap-2">
-            <li className="w-[95%]">
-              <ResourceItem
-                title="MVP Builds"
-                description="Finish before the give me atep by step instruction on hw to build this n8n automation ,iclude what node to use what to name"
-              />
-            </li>
-            <li className="w-[95%]">
-              <ResourceItem
-                title="MVP Builds"
-                description="Finish before the give me atep by step instruction on hw to build this n8n automation ,iclude what node to use what to name"
-              />
-            </li>
-            <li className="w-[95%]">
-              <ResourceItem
-                title="MVP Builds"
-                description="Finish before the give me atep by step instruction on hw to build this n8n automation ,iclude what node to use what to name"
-              />
-            </li>
+            {project?.updates.map(({ id, title, description }) => {
+              return (
+                <li key={id} className="w-[95%]">
+                  <ResourceItem title={title} description={description ?? ""} />
+                </li>
+              )
+            })}
           </ul>
         </div>
       </section>
