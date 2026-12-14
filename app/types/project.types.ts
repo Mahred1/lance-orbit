@@ -75,6 +75,11 @@ export const projectDetailSelect = {
       paidAt: "desc",
     },
   },
+  budget:{
+    select:{
+      totalAmount:true
+    }
+  }
 } satisfies Prisma.ProjectSelect
 
 export type ProjectDetail = Prisma.ProjectGetPayload<{
