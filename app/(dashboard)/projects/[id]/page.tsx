@@ -1,4 +1,3 @@
-
 import AddButton from "@/components/ui/add-button"
 import PageHeader from "@/components/ui/page-header"
 import TitleButton from "@/components/ui/title-button"
@@ -13,7 +12,7 @@ import { Button } from "@/components/ui/button"
 import { requireAuth } from "@/lib/dal"
 import { getProject } from "@/app/data/project/get-project"
 
-const Page = async ({params}:{params:Promise<{id:string}>}) => {
+const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
   await requireAuth()
   const path = (await params).id
   const project = await getProject(path)
@@ -24,7 +23,7 @@ const Page = async ({params}:{params:Promise<{id:string}>}) => {
       {/* Breadcrum and Heading */}
       <div className="flex flex-col gap-1.5">
         {/* Bread crumb */}
-        <ProjectBreadcrumb name={project?.name ?? ""}  path={path}/>
+        <ProjectBreadcrumb name={project?.name ?? ""} path={path} />
 
         {/* Header */}
         <PageHeader>Market Reaserch</PageHeader>
@@ -42,7 +41,7 @@ const Page = async ({params}:{params:Promise<{id:string}>}) => {
       {/* Milestones Section */}
 
       <section className="flex w-full flex-col items-start gap-8">
-        <TitleButton title={`Milestones (2/3)`}>
+        <TitleButton title={`Milestones (${project?.milestones.filter(m=>m.done).length}/${project?.milestones.length})`}>
           <AddButton text="Add">
             <Plus />
           </AddButton>
@@ -51,15 +50,20 @@ const Page = async ({params}:{params:Promise<{id:string}>}) => {
         {/* Milestone Cards */}
 
         <ul className="flex w-full flex-col items-center">
-          <li className="w-[95%]">
-            <MilestoneCard />
-          </li>
-          <li className="w-[95%]">
-            <MilestoneCard />
-          </li>
-          <li className="w-[95%]">
-            <MilestoneCard />
-          </li>
+          {project?.milestones.map(
+            ({ id, title, description, done }, index) => {
+              return (
+                <li key={id} className="w-[95%]">
+                  <MilestoneCard
+                    title={title}
+                    description={description}
+                    done={done}
+                    isLast={project?.milestones.length - 1 === index}
+                  />
+                </li>
+              )
+            }
+          )}
         </ul>
       </section>
 
@@ -87,22 +91,13 @@ const Page = async ({params}:{params:Promise<{id:string}>}) => {
           {/* payments */}
           <ul className="mt-8 flex flex-col items-center gap-2">
             <li className="w-[95%]">
-              <ResourceItem
-                title="MVP Builds"
-                description="$324"
-              />
+              <ResourceItem title="MVP Builds" description="$324" />
             </li>
             <li className="w-[95%]">
-              <ResourceItem
-                title="MVP Builds"
-                description="$324"
-              />
+              <ResourceItem title="MVP Builds" description="$324" />
             </li>
             <li className="w-[95%]">
-              <ResourceItem
-                title="MVP Builds"
-                description="$324"
-              />
+              <ResourceItem title="MVP Builds" description="$324" />
             </li>
           </ul>
         </div>

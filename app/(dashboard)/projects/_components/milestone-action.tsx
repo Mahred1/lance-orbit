@@ -28,7 +28,7 @@ const MilestoneAction = ({type}:MilestoneActionProps) => {
   return (
     <Button className={cn(actionConfig[type].style,"flex items-center gap-1 rounded-full border px-4 py-2")}>
       {actionConfig[type].icon}
-      <span className={cn("text-lo-xs font-lo-regular")}>{actionConfig[type].label}</span>
+      <span className={cn("text-lo-xs font-lo-regular cursor-pointer")}>{actionConfig[type].label}</span>
     </Button>
   )
 }
