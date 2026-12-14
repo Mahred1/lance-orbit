@@ -11,12 +11,13 @@ import FilterSelect from "@/components/ui/filter-select"
 import ResourceItem from "@/components/ui/resource-item"
 import { Button } from "@/components/ui/button"
 import { requireAuth } from "@/lib/dal"
-import { getMessages } from "@/app/data/project/get-messages"
+import { getProject } from "@/app/data/project/get-project"
 
 const Page = async ({params}:{params:Promise<{id:string}>}) => {
   await requireAuth()
   const path = (await params).id
-  const messages = await getMessages(path)
+  const project = await getProject(path)
+  const messages = project?.messages ?? []
 
   return (
     <div className="flex flex-col items-start gap-8 px-8">
