@@ -24,7 +24,7 @@ const Page = async ({params}:{params:Promise<{id:string}>}) => {
       {/* Breadcrum and Heading */}
       <div className="flex flex-col gap-1.5">
         {/* Bread crumb */}
-        <ProjectBreadcrumb  path={path}/>
+        <ProjectBreadcrumb name={project?.name ?? ""}  path={path}/>
 
         {/* Header */}
         <PageHeader>Market Reaserch</PageHeader>

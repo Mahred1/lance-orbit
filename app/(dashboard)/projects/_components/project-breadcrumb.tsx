@@ -10,7 +10,7 @@ import {
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-const ProjectBreadcrumb = ({path}:{path:string}) => {
+const ProjectBreadcrumb = ({path,name:projectName}:{path:string,name:string}) => {
   const pathname = usePathname()
 
   return (
@@ -22,7 +22,7 @@ const ProjectBreadcrumb = ({path}:{path:string}) => {
       </BreadcrumbItem>
       <BreadcrumbSeparator />
       <BreadcrumbItem>
-        <BreadcrumbLink render={<Link href={ROUTES.PROJECT_DETAIL(path)}></Link>}>
+        <BreadcrumbLink render={<Link href={ROUTES.PROJECT_DETAIL(path)}>{projectName}</Link>}>
           {pathname.split("/")[2]}
         </BreadcrumbLink>
       </BreadcrumbItem>
