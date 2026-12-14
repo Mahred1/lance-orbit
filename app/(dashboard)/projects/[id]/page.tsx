@@ -11,12 +11,17 @@ import ResourceItem from "@/components/ui/resource-item"
 import { Button } from "@/components/ui/button"
 import { requireAuth } from "@/lib/dal"
 import { getProject } from "@/app/data/project/get-project"
+import { calculatePaidAmount } from "../utils/calculate-paid-amount"
 
 const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
   await requireAuth()
   const path = (await params).id
   const project = await getProject(path)
   const messages = project?.messages ?? []
+
+  const budget = project?.budget?.totalAmount ??0
+  const paidAmount = project ? calculatePaidAmount(project?.payments) : 0
+  const unpaidAmount = budget - paidAmount
 
   return (
     <div className="flex flex-col items-start gap-8 px-8">
@@ -41,7 +46,9 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
       {/* Milestones Section */}
 
       <section className="flex w-full flex-col items-start gap-8">
-        <TitleButton title={`Milestones (${project?.milestones.filter(m=>m.done).length}/${project?.milestones.length})`}>
+        <TitleButton
+          title={`Milestones (${project?.milestones.filter((m) => m.done).length}/${project?.milestones.length})`}
+        >
           <AddButton text="Add">
             <Plus />
           </AddButton>
@@ -77,7 +84,11 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
         </TitleButton>
 
         {/* Payment summary */}
-        <SummaryMetrics budget={1230} paid={123} remaining={658} />
+        <SummaryMetrics
+          budget={budget}
+          paid={paidAmount}
+          remaining={unpaidAmount}
+        />
 
         {/* Paymeny History */}
         <div className="w-full border border-gray-300 bg-gray-100 px-5 pt-10 pb-5">
