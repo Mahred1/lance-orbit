@@ -12,6 +12,7 @@ export const projectSelect = {
   },
   client: {
     select: {
+      id:true,
       name: true,
     },
   },
