@@ -87,6 +87,8 @@ model Client {
   invoices Invoice[]
   createdAt DateTime @default(now())
   updatedAt DateTime? @updatedAt
+
+  @@index([ownerId])
 }
 
 model Milestone {
