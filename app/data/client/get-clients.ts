@@ -17,11 +17,7 @@ export async function getClients(): Promise<ClientListItem[]> {
   const clients = prisma.client.findMany({
     select: clientSelect,
     where: {
-      projects: {
-        some: {
-          ownerId: session.user.id,
-        },
-      },
+     ownerId: session.user.id
     },
     orderBy: {
       createdAt: "desc",
