@@ -1,11 +1,21 @@
-import React from 'react'
-import { Button } from './button'
+import React from "react"
+import { Button } from "./button"
 
-const AddButton = ({children,text}:{children?:React.ReactNode,text:string}) => {
+const AddButton = ({
+  children,
+  text,
+}: {
+  children?: React.ReactNode
+  text: string
+}) => {
   return (
-    <Button className={'rounded-full cursor-pointer px-3 py-2  text-white flex items-center '} >
-        <span className='text-lo-sm' >{text}</span>
-        {children}
+    <Button
+      className={
+        "flex cursor-pointer items-center rounded-full px-4 py-4 font-light text-white"
+      }
+    >
+      <span className="text-lo-sm">{text}</span>
+      {children}
     </Button>
   )
 }

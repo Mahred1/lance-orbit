@@ -12,19 +12,18 @@ import { Client } from "@/src/generated/prisma/client"
 
 
 type ClientSelectProps =Pick<Client, "id" | "name">
-export function ClientSelect({clients}:{clients:ClientSelectProps[]}) {
+export function ClientSelect({clientOptions}:{clientOptions:ClientSelectProps[]}) {
   return (
-    <Select name="client" >
-      <SelectTrigger className="w-full">
-        <SelectValue placeholder="Select a client" />
+    <Select name='client' >
+      <SelectTrigger className="w-full rounded-sm">
+        <SelectValue  placeholder="Select a client" />
       </SelectTrigger>
-      <SelectContent>
+      <SelectContent  className={'rounded-[3px]'}>
         <SelectGroup>
           <SelectLabel>Clients</SelectLabel>
-          {clients.map((client) => (
-            <SelectItem key={client.id} value={client.name}>
-              {client.name}
-              <input type="hidden" name="clientId" value={client.id} />
+          {clientOptions.map((option) => (
+            <SelectItem key={option.id} label={option.name} value={option.id}>
+              {option.name}
             </SelectItem>
           ))}
         </SelectGroup>

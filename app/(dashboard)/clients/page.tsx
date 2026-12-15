@@ -22,7 +22,8 @@ const page = async () => {
         <FilterSelect options={["all", "repeat"]}></FilterSelect>
       </SearchFilter>
       {/* clietns list */}
-      <ul>
+     <section className='min-w-full'>
+       <ul className="grid h-fit min-w-full auto-rows-fr grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))] place-items-center gap-x-6 gap-y-4">
         {clients.map((client) => {
           return (
             <li key={client.id}>
@@ -36,6 +37,7 @@ const page = async () => {
           )
         })}
       </ul>
+     </section>
     </div>
   )
 }
