@@ -1,3 +1,5 @@
+"use client"
+
 import { ROUTES } from "@/app/constants/routes"
 import {
   Progress,
@@ -5,9 +7,16 @@ import {
   ProgressTrack,
   ProgressValue,
 } from "@/components/ui/progress"
+import { cn } from "@/lib/utils"
 import Image from "next/image"
 import Link from "next/link"
-import React from "react"
+import { useState } from "react"
+
+/**
+ * Descriptions are always clamped to 3 lines so every card is the same height;
+ * the toggle only appears once the text is long enough to actually be cut off.
+ */
+const COLLAPSE_AFTER = 90
 
 type ProjectCardProps = {
   id:string
@@ -30,13 +39,16 @@ const ProjectCard = ({
   clientName,
   date,
 }: ProjectCardProps) => {
+  const [expanded, setExpanded] = useState(false)
+  const collapsible = description.length > COLLAPSE_AFTER
+
   return (
-  
-     <div className="w-full max-w-88   overflow-clip relative rounded-md border-[1.5px] border-gray-200 bg-gray-100 drop-shadow-sm">
+
+     <div className="w-full max-w-88 h-full flex flex-col  overflow-clip relative rounded-md border-[1.5px] border-gray-200 bg-gray-100 drop-shadow-sm">
       {/* overlay */}
       <Link href={ROUTES.PROJECT_DETAIL(id)} className=" min-w-full min-h-full absolute top-0 left-0 z-1 "/>
       {/* image */}
-      <div className="relative h-35">
+      <div className="relative h-35 shrink-0">
         <Image
           className="object-cover"
           fill
@@ -45,12 +57,28 @@ const ProjectCard = ({
         ></Image>
       </div>
       {/* content */}
-      <div className="flex flex-col gap-6 p-3.5 pt-2">
+      <div className="flex flex-1 flex-col justify-between gap-6 p-3.5 pt-2">
         {/* header and support */}
         <div className="flex flex-col gap-1">
-          
-          <h2 className="text-lo-lg font-semibold">{title}</h2>
-          <p className="text-lo-sm text-gray-500">{description}</p>
+
+          <h2 className="line-clamp-2 text-lo-lg font-semibold">{title}</h2>
+          <p
+            className={cn(
+              "text-lo-sm text-gray-500 wrap-break-word",
+              !expanded && "line-clamp-3",
+            )}
+          >
+            {description}
+          </p>
+          {collapsible && (
+            <button
+              type="button"
+              onClick={() => setExpanded((value) => !value)}
+              className="z-2 self-start text-lo-xs font-medium text-gray-600 hover:text-gray-800"
+            >
+              {expanded ? "Show less" : "Show more"}
+            </button>
+          )}
         </div>
 
         <div className="flex flex-col gap-5">
@@ -72,7 +100,7 @@ const ProjectCard = ({
         </div>
       </div>
     </div>
-   
+
   )
 }
 
