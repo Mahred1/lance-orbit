@@ -1,3 +1,4 @@
+"use client"
 import AddButton from "@/components/ui/add-button"
 import { Button } from "@/components/ui/button"
 import {
@@ -19,9 +20,12 @@ import {
   InputGroupText,
 } from "@/components/ui/input-group"
 import { Label } from "@/components/ui/label"
-import { Client } from "@/src/generated/prisma/client"
+import type { Client } from "@/src/generated/prisma/client"
 import { Plus } from "lucide-react"
 import { ClientSelect } from "./client-select"
+import { useActionState } from "react"
+import createProject from "../actions/create-project"
+import { cn } from "cn"
 
 type ProjectCreateModalProps = Pick<Client, "id" | "name">
 
@@ -30,6 +34,8 @@ export function ProjectCreateModal({
 }: {
   clientOptions: ProjectCreateModalProps[]
 }) {
+  const [state, formAction, isPending] = useActionState(createProject, null)
+
   return (
     <Dialog>
       <DialogTrigger
@@ -40,7 +46,7 @@ export function ProjectCreateModal({
         }
       />
       <DialogContent className="rounded-sm sm:max-w-sm">
-        <form>
+        <form action={formAction}>
           <DialogHeader>
             <DialogTitle>Create Project</DialogTitle>
             <DialogDescription>
@@ -49,51 +55,127 @@ export function ProjectCreateModal({
             </DialogDescription>
           </DialogHeader>
           <FieldGroup>
-            <Field>
+            {/* Name field */}
+            <Field
+              data-invalid={
+                state?.sucess === "false" && state.message?.name?.length > 0
+              }
+            >
               <Label htmlFor="name">Name</Label>
               <Input
-                required
+                aria-invalid={
+                  state?.sucess === "false" &&
+                  Object.hasOwn(state.message, "name")
+                }
+                // required
                 type="text"
-                minLength={3}
-                className={"rounded-[3px]"}
+                defaultValue={state?.data?.name ?? ""}
+
+                // minLength={3}
+                className={cn(
+                  state?.sucess === "false" && "placeholder:text-red-400",
+                  "rounded-[3px]"
+                )}
                 id="name"
                 name="name"
                 placeholder="Landing page"
               />
+              {state?.sucess === "false" && state.message?.name?.length > 0 && (
+                <p className="text-red-600" role="alert">
+                  {state.message?.name}
+                </p>
+              )}
             </Field>
-            <Field>
+
+            {/* description field */}
+            <Field
+              data-invalid={
+                state?.sucess === "false" &&
+                state.message?.description?.length > 0
+              }
+            >
               <Label htmlFor="description">Description</Label>
               <Input
-                required
-                className={"rounded-[3px]"}
+                aria-invalid={
+                  state?.sucess === "false" &&
+                  Object.hasOwn(state.message, "description")
+                }
+                // required
+                className={cn(
+                  state?.sucess === "false" && "placeholder:text-red-400",
+                  "rounded-[3px]"
+                )}
                 id="description"
                 name="description"
                 type="text"
-                minLength={3}
-
+                // minLength={3}
+                defaultValue={state?.data?.description ?? ""}
                 placeholder="Build a landing page for...."
               />
+              {state?.sucess === "false" &&
+                state.message?.description?.length > 0 && (
+                  <p className="text-red-600" role="alert">
+                    {state.message?.description}
+                  </p>
+                )}
             </Field>
-            <Field>
+
+            {/* budget field */}
+            <Field
+              data-invalid={
+                state?.sucess === "false" && state.message?.budget?.length > 0
+              }
+            >
               <Label htmlFor="budget">Budget</Label>
               <InputGroup className={"rounded-[3px]"}>
                 <InputGroupInput
+                  aria-invalid={
+                    state?.sucess === "false" &&
+                    Object.hasOwn(state.message, "budget")
+                  }
                   id="budget"
                   placeholder="1000"
                   type="number"
-                  min={1}
-                  max={10000000}
+                  defaultValue={state?.data?.budget ?? ""}
+                  className={cn(
+                    state?.sucess === "false" && "placeholder:text-red-400",
+                    "rounded-[3px]"
+                  )}
+                  // min={1}
+                  // max={10000000}
                   name="budget"
                 />
                 <InputGroupAddon>
                   <InputGroupText>$</InputGroupText>
                 </InputGroupAddon>
               </InputGroup>
+              {state?.sucess === "false" &&
+                state.message?.budget?.length > 0 && (
+                  <p className="text-red-600" role="alert">
+                    {state.message?.budget}
+                  </p>
+                )}
             </Field>
 
-            <Field>
+            {/* Clietn select */}
+            <Field
+              data-invalid={
+                state?.sucess === "false" && state.message?.clientId?.length > 0
+              }
+            >
               <Label htmlFor="client">Client</Label>
-              <ClientSelect clientOptions={clientOptions} />
+              <ClientSelect
+                isError={
+                  state?.sucess === "false" &&
+                  state.message?.clientId?.length > 0
+                }
+                clientOptions={clientOptions}
+              />
+              {state?.sucess === "false" && state.message?.clientId && (
+                <p className="text-red-600" role="alert">
+                  {state.message?.clientId}
+                </p>
+              )}
             </Field>
           </FieldGroup>
           <DialogFooter>
@@ -105,7 +187,7 @@ export function ProjectCreateModal({
               }
             />
             <Button type="submit" className={"rounded-full"}>
-              Save changes
+              {isPending ? "Creating..." : "Create "}
             </Button>
           </DialogFooter>
         </form>
