@@ -5,7 +5,8 @@ import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
 import { revalidatePath } from "next/cache"
 import { headers } from "next/headers"
-import z from "zod"
+import { createProjectSchema } from "../schema"
+import { ROUTES } from "@/app/constants/routes"
 
 const createProject = async (
   prevState: ActionReturn<{
@@ -30,14 +31,7 @@ const createProject = async (
   const clientId = formdata.get("client") as string
   const budget = Number(formdata.get("budget"))
 
-  const createProjectSchema = z.object({
-    name: z.string().min(3, "Name must be atleast three characters long."),
-    description: z
-      .string()
-      .min(3, "Description must be atleast three characters long."),
-    clientId: z.string("This is not a valid client.").nonempty(`Client can't be empty.`),
-    budget: z.number().min(1, "Budget can't be empty."),
-  })
+ 
 
   const session = await auth.api.getSession({
     headers: await headers(),
@@ -58,7 +52,7 @@ const createProject = async (
   })
 
   if (!validatedSchema.success) {
-    console.log("not valid")
+
     const fieldErrors = validatedSchema.error.flatten().fieldErrors
 
     const messages: Record<string, string> = {}
@@ -97,8 +91,8 @@ const createProject = async (
     },
     
   })
+  revalidatePath(ROUTES.PROJECTS)
 
-  revalidatePath("/projects")
   return {
     sucess: "true",
     data: {...project,budget},
