@@ -23,7 +23,7 @@ import { Label } from "@/components/ui/label"
 import type { Client } from "@/src/generated/prisma/client"
 import { Plus } from "lucide-react"
 import { ClientSelect } from "./client-select"
-import { useActionState } from "react"
+import { useActionState, useEffect, useState } from "react"
 import createProject from "../actions/create-project"
 import { cn } from "cn"
 
@@ -35,9 +35,15 @@ export function ProjectCreateModal({
   clientOptions: ProjectCreateModalProps[]
 }) {
   const [state, formAction, isPending] = useActionState(createProject, null)
+  const [open,setOpen]= useState(false)
 
+  useEffect(()=>{
+    if(state?.sucess ==="true"){
+      setOpen(false)
+    }
+  },[state])
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         render={
           <AddButton text="Create">
