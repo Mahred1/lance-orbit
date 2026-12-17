@@ -44,8 +44,6 @@ export function ProjectCreateModal({
     if (state?.sucess === "true") {
       setOpen(false)
       toast.success("Project created sucessfully.")
-    }else{
-      toast.error("Failed to create a project.")
     }
   }, [state])
   return (
