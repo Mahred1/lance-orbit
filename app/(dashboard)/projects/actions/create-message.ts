@@ -68,6 +68,20 @@ const createMessage = async (
     }
   }
 
+  const project= await prisma.project.findFirst({
+    where:{
+        projectId,
+        ownerId:session.user.id
+    }
+  })
+
+  if(!project){
+    return{
+        success:'false',
+        message:{'error':'Project not found.'}
+    }
+  }
+
   const newMessage = await prisma.message.create({
     data: {
       title,
