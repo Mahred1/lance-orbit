@@ -43,7 +43,7 @@ export function ProjectCreateModal({
   useEffect(() => {
     if (state?.sucess === "true") {
       setOpen(false)
-      toast.success("Project created sucessfully.")
+      toast.success(state.message)
     }
   }, [state])
   return (
