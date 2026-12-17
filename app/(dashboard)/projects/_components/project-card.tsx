@@ -44,7 +44,7 @@ const ProjectCard = ({
 
   return (
 
-     <div className="w-full max-w-88 min-w-80 h-full flex flex-col  overflow-clip relative rounded-md border-[1.5px] border-gray-200 bg-gray-100 drop-shadow-sm">
+     <div className="w-full max-w-88  h-full flex flex-col  overflow-clip relative rounded-md border-[1.5px] border-gray-200 bg-gray-100 drop-shadow-sm">
       {/* overlay */}
       <Link href={ROUTES.PROJECT_DETAIL(id)} className=" min-w-full min-h-full absolute top-0 left-0 z-1 "/>
       {/* image */}
@@ -61,10 +61,10 @@ const ProjectCard = ({
         {/* header and support */}
         <div className="flex flex-col gap-1">
 
-          <h2 className="line-clamp-2 text-lo-lg font-semibold">{title}</h2>
+          <h2 className="line-clamp-2 text-lo-md font-semibold">{title}</h2>
           <p
             className={cn(
-              "text-lo-sm text-gray-500 wrap-break-word",
+              "text-lo-xs text-gray-500 wrap-break-word",
               !expanded && "line-clamp-3",
             )}
           >
@@ -74,7 +74,7 @@ const ProjectCard = ({
             <button
               type="button"
               onClick={() => setExpanded((value) => !value)}
-              className="z-2 self-start text-lo-xs font-medium text-gray-600 hover:text-gray-800"
+              className="z-2 self-start pr-4 py-1 align text-lo-xs font-medium text-gray-600 hover:text-gray-800"
             >
               {expanded ? "Show less" : "Show more"}
             </button>
