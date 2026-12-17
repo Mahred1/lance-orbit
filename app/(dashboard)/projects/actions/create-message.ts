@@ -28,7 +28,7 @@ const createMessage = async (
 
   if (!session) {
     return {
-      sucess: "false",
+      success: "false",
       message: { error: "You are't authorized to create a message" },
     }
   }
@@ -55,7 +55,7 @@ const createMessage = async (
     }
 
     return {
-      sucess: "false",
+      success: "false",
       message: messages,
       data: {
         title,
@@ -76,7 +76,7 @@ const createMessage = async (
   })
 
   return {
-    sucess: "true",
+    success: "true",
     data: message,
     message: "Message created successfully.",
   }

@@ -39,7 +39,7 @@ const createProject = async (
 
   if (!session) {
     return {
-      sucess: "false",
+      success: "false",
       message: { Error: "not authorized to create projects" },
     }
   }
@@ -62,7 +62,7 @@ const createProject = async (
     }
 
     return {
-      sucess: "false",
+      success: "false",
       message: messages,
       data: {
         name,
@@ -94,7 +94,7 @@ const createProject = async (
   revalidatePath(ROUTES.PROJECTS)
 
   return {
-    sucess: "true",
+    success: "true",
     data: {...project,budget},
     message: "Project Created",
   }

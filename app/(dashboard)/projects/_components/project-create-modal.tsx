@@ -38,10 +38,10 @@ export function ProjectCreateModal({
   const [state, formAction, isPending] = useActionState(createProject, null)
   const [open, setOpen] = useState(false)
 
-  const values = state?.sucess === "false" ? state : undefined
+  const values = state?.success === "false" ? state : undefined
 
   useEffect(() => {
-    if (state?.sucess === "true") {
+    if (state?.success === "true") {
       setOpen(false)
       toast.success(state.message)
     }
