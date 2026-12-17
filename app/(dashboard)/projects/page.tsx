@@ -61,7 +61,7 @@ const page = async () => {
           {projects.map(
             ({ id, name, client, description, createdAt, milestones }) => {
               return (
-                <li key={id} className="h-full">
+                <li key={id} className="h-full min-w-full">
                   <ProjectCard
                     id={id}
                     title={name}

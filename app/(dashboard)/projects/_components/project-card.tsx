@@ -44,7 +44,7 @@ const ProjectCard = ({
 
   return (
 
-     <div className="w-full max-w-88  h-full flex flex-col  overflow-clip relative rounded-md border-[1.5px] border-gray-200 bg-gray-100 drop-shadow-sm">
+     <div className="w-full  min-w-full  h-full flex flex-col  overflow-clip relative rounded-md border-[1.5px] border-gray-200 bg-gray-100 drop-shadow-sm">
       {/* overlay */}
       <Link href={ROUTES.PROJECT_DETAIL(id)} className=" min-w-full min-h-full absolute top-0 left-0 z-1 "/>
       {/* image */}
