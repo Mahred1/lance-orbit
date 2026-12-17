@@ -99,7 +99,6 @@ export function ProjectCreateModal({
               <Label htmlFor="description">Description</Label>
               <Input
                 aria-invalid={values?.message.description ? "true" : "false"}
-                // required
                 className={cn(
                   values?.message.description && "placeholder:text-red-400",
                   "rounded-[3px]"
@@ -107,7 +106,6 @@ export function ProjectCreateModal({
                 id="description"
                 name="description"
                 type="text"
-                // minLength={3}
                 defaultValue={values?.data?.description ?? ""}
                 placeholder="Build a landing page for...."
               />
