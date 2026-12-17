@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button"
 import { requireAuth } from "@/lib/dal"
 import { getProject } from "@/app/data/project/get-project"
 import { calculatePaidAmount } from "../utils/calculate-paid-amount"
+import { CreateMessageModal } from "../_components/create-message-modal"
 
 const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
   await requireAuth()
@@ -35,6 +36,8 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
       </div>
 
       {/* Messages */}
+      <div className="w-full flex flex-col items-end gap-3">
+         <CreateMessageModal/>
       <ul className="flex w-full flex-col items-center gap-4">
         {messages.map(({ id, title, description, pinned }) => (
           <li key={id} className="w-full">
@@ -42,6 +45,8 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
           </li>
         ))}
       </ul>
+      </div>
+     
 
       {/* Milestones Section */}
 
