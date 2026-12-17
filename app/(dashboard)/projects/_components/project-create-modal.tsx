@@ -35,13 +35,15 @@ export function ProjectCreateModal({
   clientOptions: ProjectCreateModalProps[]
 }) {
   const [state, formAction, isPending] = useActionState(createProject, null)
-  const [open,setOpen]= useState(false)
+  const [open, setOpen] = useState(false)
 
-  useEffect(()=>{
-    if(state?.sucess ==="true"){
+  const values = state?.sucess === "false" ? state : undefined
+
+  useEffect(() => {
+    if (state?.sucess === "true") {
       setOpen(false)
     }
-  },[state])
+  }, [state])
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
@@ -63,32 +65,27 @@ export function ProjectCreateModal({
           <FieldGroup>
             {/* Name field */}
             <Field
-              data-invalid={
-                state?.sucess === "false" && state.message?.name?.length > 0
-              }
+              data-invalid={values?.message?.name?.length ? "true" : "false"}
             >
               <Label htmlFor="name">Name</Label>
               <Input
-                aria-invalid={
-                  state?.sucess === "false" &&
-                  Object.hasOwn(state.message, "name")
-                }
+                aria-invalid={values?.message.name ? "true" : "false"}
                 // required
                 type="text"
-                defaultValue={state?.data?.name ?? ""}
+                defaultValue={values?.data?.name ?? ""}
 
                 // minLength={3}
                 className={cn(
-                  state?.sucess === "false" && "placeholder:text-red-400",
+                  values?.message.name && "placeholder:text-red-400",
                   "rounded-[3px]"
                 )}
                 id="name"
                 name="name"
                 placeholder="Landing page"
               />
-              {state?.sucess === "false" && state.message?.name?.length > 0 && (
+              {(values?.message?.name?.length ?? 0) > 0 && (
                 <p className="text-red-600" role="alert">
-                  {state.message?.name}
+                  {values?.message?.name}
                 </p>
               )}
             </Field>
@@ -96,55 +93,47 @@ export function ProjectCreateModal({
             {/* description field */}
             <Field
               data-invalid={
-                state?.sucess === "false" &&
-                state.message?.description?.length > 0
+                values?.message?.description?.length ? "true" : "false"
               }
             >
               <Label htmlFor="description">Description</Label>
               <Input
-                aria-invalid={
-                  state?.sucess === "false" &&
-                  Object.hasOwn(state.message, "description")
-                }
+                aria-invalid={values?.message.description ? "true" : "false"}
                 // required
                 className={cn(
-                  state?.sucess === "false" && "placeholder:text-red-400",
+                  values?.message.description && "placeholder:text-red-400",
                   "rounded-[3px]"
                 )}
                 id="description"
                 name="description"
                 type="text"
                 // minLength={3}
-                defaultValue={state?.data?.description ?? ""}
+                defaultValue={values?.data?.description ?? ""}
                 placeholder="Build a landing page for...."
               />
-              {state?.sucess === "false" &&
-                state.message?.description?.length > 0 && (
-                  <p className="text-red-600" role="alert">
-                    {state.message?.description}
-                  </p>
-                )}
+              {(values?.message?.description?.length ?? 0) > 0 && (
+                <p className="text-red-600" role="alert">
+                  {values?.message?.description}
+                </p>
+              )}
             </Field>
 
             {/* budget field */}
             <Field
-              data-invalid={
-                state?.sucess === "false" && state.message?.budget?.length > 0
-              }
+              data-invalid={values?.message?.budget?.length ? "true" : "false"}
             >
               <Label htmlFor="budget">Budget</Label>
               <InputGroup className={"rounded-[3px]"}>
                 <InputGroupInput
                   aria-invalid={
-                    state?.sucess === "false" &&
-                    Object.hasOwn(state.message, "budget")
+                    values?.message.budget ? "true" : "false"
                   }
                   id="budget"
                   placeholder="1000"
                   type="number"
-                  defaultValue={state?.data?.budget ?? ""}
+                  defaultValue={values?.data?.budget ?? ""}
                   className={cn(
-                    state?.sucess === "false" && "placeholder:text-red-400",
+                    values?.message?.budget && "placeholder:text-red-400",
                     "rounded-[3px]"
                   )}
                   // min={1}
@@ -155,10 +144,9 @@ export function ProjectCreateModal({
                   <InputGroupText>$</InputGroupText>
                 </InputGroupAddon>
               </InputGroup>
-              {state?.sucess === "false" &&
-                state.message?.budget?.length > 0 && (
+              {(values?.message?.name?.length ?? 0) > 0 && (
                   <p className="text-red-600" role="alert">
-                    {state.message?.budget}
+                    {values?.message?.budget}
                   </p>
                 )}
             </Field>
@@ -166,25 +154,27 @@ export function ProjectCreateModal({
             {/* Clietn select */}
             <Field
               data-invalid={
-                state?.sucess === "false" && state.message?.clientId?.length > 0
+               values?.message?.clientId?.length ? "true" : "false"
               }
             >
               <Label htmlFor="client">Client</Label>
               <ClientSelect
                 isError={
-                  state?.sucess === "false" &&
-                  state.message?.clientId?.length > 0
+                 
+                  (values?.message?.clientId?.length??0) > 0
                 }
                 clientOptions={clientOptions}
               />
-              {state?.sucess === "false" && state.message?.clientId && (
+              {(values?.message?.clientId?.length ?? 0) > 0 && (
                 <p className="text-red-600" role="alert">
-                  {state.message?.clientId}
+                  {values?.message?.clientId}
                 </p>
               )}
             </Field>
           </FieldGroup>
-          <DialogFooter>
+
+          {/* footer */}
+          <DialogFooter className="mt-4">
             <DialogClose
               render={
                 <Button className={"rounded-full"} variant="outline">
