@@ -70,11 +70,11 @@ export function ProjectCreateModal({
               <Label htmlFor="name">Name</Label>
               <Input
                 aria-invalid={values?.message.name ? "true" : "false"}
-                // required
+                required
                 type="text"
                 defaultValue={values?.data?.name ?? ""}
 
-                // minLength={3}
+                minLength={3}
                 className={cn(
                   values?.message.name && "placeholder:text-red-400",
                   "rounded-[3px]"
@@ -134,8 +134,8 @@ export function ProjectCreateModal({
                     values?.message?.budget && "placeholder:text-red-400",
                     "rounded-[3px]"
                   )}
-                  // min={1}
-                  // max={10000000}
+                  min={1}
+                  max={10000000}
                   name="budget"
                 />
                 <InputGroupAddon>
