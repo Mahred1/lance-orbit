@@ -17,11 +17,22 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Plus } from "lucide-react"
-import { useState } from "react"
+import { useParams } from "next/navigation"
+import { useActionState, useEffect, useState } from "react"
+import createMessage from "../actions/create-message"
+import { toast } from "sonner"
 
 export function CreateMessageModal() {
   const [open, setOpen] = useState(false)
+  const [state, formAction, isPending] = useActionState(createMessage, null)
 
+  useEffect(() => {
+    if (state?.success === "true") {
+      setOpen(false)
+      toast.success(state?.message)
+    }
+  }, [state])
+  const { id } = useParams()
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
@@ -32,7 +43,7 @@ export function CreateMessageModal() {
         }
       />
       <DialogContent className="rounded-sm sm:max-w-sm">
-        <form onSubmit={(e) => e.preventDefault()}>
+        <form action={formAction}>
           <DialogHeader>
             <DialogTitle>Create Message</DialogTitle>
             <DialogDescription>
@@ -41,6 +52,8 @@ export function CreateMessageModal() {
             </DialogDescription>
           </DialogHeader>
           <FieldGroup>
+            {/* Project ID */}
+            <input type="hidden" name="projectId" value={id} />
             {/* Title field */}
             <Field>
               <Label htmlFor="title">Title</Label>
@@ -87,7 +100,7 @@ export function CreateMessageModal() {
               }
             />
             <Button type="submit" className={"rounded-full"}>
-              Save
+              {isPending ? "Saving.." : "Save"}
             </Button>
           </DialogFooter>
         </form>

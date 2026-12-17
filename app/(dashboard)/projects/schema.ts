@@ -13,5 +13,5 @@ export const createProjectMessage = z.object({
   title: z.string("Title can't be empty."),
   description: z.string("desription can't be empty.").min(3,"Description must be atleast three characters."),
   projectId: z.string("error occured"),
-  pinned: z.boolean()
+  pinned: z.string().nullable()
 })

@@ -5,12 +5,14 @@ import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
 import { headers } from "next/headers"
 import { createProjectMessage } from "../schema"
+import { revalidatePath } from "next/cache"
+import { ROUTES } from "@/app/constants/routes"
 
 const createMessage = async (
   prevState: ActionReturn<{
     title: string
     description: string
-    pinned: boolean
+    pinned: string
     projectId: string
   }> | null,
   formdata: FormData
@@ -18,7 +20,7 @@ const createMessage = async (
   ActionReturn<{
     title: string
     description: string
-    pinned: boolean
+    pinned: string
     projectId: string
   }>
 > => {
@@ -36,7 +38,7 @@ const createMessage = async (
   const title = formdata.get("title") as string
   const description = formdata.get("description") as string
   const projectId = formdata.get("projectId") as string
-  const pinned = formdata.get("pinned")
+  const pinned = formdata.get("pinned") as string
 
   const validatedSchema = createProjectMessage.safeParse({
     title,
@@ -61,23 +63,25 @@ const createMessage = async (
         title,
         description,
         projectId,
-        pinned: false,
+        pinned,
       },
     }
   }
 
-  const message = await prisma.message.create({
+  const newMessage = await prisma.message.create({
     data: {
       title,
       description,
-      pinned: false,
-      projectId,
+      pinned: pinned === "on",
+      projectId
     },
+
   })
 
+  revalidatePath(ROUTES.PROJECT_DETAIL(projectId))
   return {
     success: "true",
-    data: message,
+    data: { ...newMessage, pinned },
     message: "Message created successfully.",
   }
 }
