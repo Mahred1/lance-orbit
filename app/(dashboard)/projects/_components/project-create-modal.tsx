@@ -26,6 +26,7 @@ import { ClientSelect } from "./client-select"
 import { useActionState, useEffect, useState } from "react"
 import createProject from "../actions/create-project"
 import { cn } from "cn"
+import { toast } from "sonner"
 
 type ProjectCreateModalProps = Pick<Client, "id" | "name">
 
@@ -42,6 +43,9 @@ export function ProjectCreateModal({
   useEffect(() => {
     if (state?.sucess === "true") {
       setOpen(false)
+      toast.success("Project created sucessfully.")
+    }else{
+      toast.error("Failed to create a project.")
     }
   }, [state])
   return (
