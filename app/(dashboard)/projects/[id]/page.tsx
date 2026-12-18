@@ -37,17 +37,20 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
       </div>
 
       {/* Messages */}
-      <div className="w-full flex flex-col items-end gap-3">
-         <CreateMessageModal/>
-      <ul className="flex w-full flex-col items-center gap-4">
-        {messages.map(({ id, title, description, pinned }) => (
-          <li key={id} className="w-full">
-            <MessageCard title={title} message={description} pinned={pinned} />
-          </li>
-        ))}
-      </ul>
+      <div className="flex w-full flex-col items-end gap-3">
+        <CreateMessageModal />
+        <ul className="flex w-full flex-col items-center gap-4">
+          {messages.map(({ id, title, description, pinned }) => (
+            <li key={id} className="w-full">
+              <MessageCard
+                title={title}
+                message={description}
+                pinned={pinned}
+              />
+            </li>
+          ))}
+        </ul>
       </div>
-     
 
       {/* Milestones Section */}
 
@@ -66,6 +69,7 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
               return (
                 <li key={id} className="w-[95%]">
                   <MilestoneCard
+                    id={id}
                     title={title}
                     description={description}
                     done={done}

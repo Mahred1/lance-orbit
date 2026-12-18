@@ -1,14 +1,15 @@
 import { cn } from "cn"
 import { CircleCheck } from "lucide-react"
-import MilestoneAction from "./milestone-action"
+import MilestoneActionButton from "./milestone-action-button"
 
 type MilestoneProp = {
+  id:string
   title: string
   description: string | null
   done: boolean
   isLast: boolean
 }
-const MilestoneCard = ({ title, description, done, isLast }: MilestoneProp) => {
+const MilestoneCard = ({id, title, description, done, isLast }: MilestoneProp) => {
   return (
     <div className="flex h-fit w-full min-w-[80%] items-start gap-2.5">
       {/* line and check */}
@@ -32,11 +33,11 @@ const MilestoneCard = ({ title, description, done, isLast }: MilestoneProp) => {
           <h3 className="text-lo-md font-semibold">{title}</h3>
           {done ? (
             <div className="flex items-center gap-2">
-              <MilestoneAction type="undo"></MilestoneAction>
-              <MilestoneAction type="remove"></MilestoneAction>
+              <MilestoneActionButton id={id} type="undo"></MilestoneActionButton>
+              <MilestoneActionButton id={id} type="remove"></MilestoneActionButton>
             </div>
           ) : (
-            <MilestoneAction type="complete"></MilestoneAction>
+            <MilestoneActionButton id={id} type="complete"></MilestoneActionButton>
           )}
         </div>
         <p className="max-w-[50%] pb-8 text-sm text-gray-500">
