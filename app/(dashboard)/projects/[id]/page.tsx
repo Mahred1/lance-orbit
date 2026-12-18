@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button"
 import { requireAuth } from "@/lib/dal"
 import { getProject } from "@/app/data/project/get-project"
 import { calculatePaidAmount } from "../utils/calculate-paid-amount"
+import { CreateMilestoneModal } from "../_components/create-milestone-modal"
 import { CreateMessageModal } from "../_components/create-message-modal"
 
 const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
@@ -54,9 +55,7 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
         <TitleButton
           title={`Milestones (${project?.milestones.filter((m) => m.done).length}/${project?.milestones.length})`}
         >
-          <AddButton text="Add">
-            <Plus />
-          </AddButton>
+          <CreateMilestoneModal />
         </TitleButton>
 
         {/* Milestone Cards */}

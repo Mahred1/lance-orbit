@@ -15,3 +15,16 @@ export const createProjectMessage = z.object({
   projectId: z.string("error occured"),
   pinned: z.string().nullable()
 })
+
+export const createMilestoneSchema = z.object({
+  title: z
+    .string("Title can't be empty.")
+    .min(1, "Title can't be empty.")
+    .min(3, "Title must be atleast three characters long."),
+  description: z
+    .string()
+    .min(3, "Description must be atleast three characters.")
+    .optional(),
+  done: z.boolean().default(false),
+  projectId: z.string("error occured"),
+})
