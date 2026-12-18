@@ -49,9 +49,10 @@ export const projectDetailSelect = {
       description: true,
       done: true,
     },
-    orderBy: {
-      createdAt: "desc",
-    },
+    orderBy: [
+      {done:'desc'},
+      {createdAt: "asc"}
+    ],
   },
   updates: {
     select: {
