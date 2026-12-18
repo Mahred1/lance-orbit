@@ -70,7 +70,7 @@ const createMessage = async (
 
   const project= await prisma.project.findFirst({
     where:{
-        projectId,
+        id:projectId,
         ownerId:session.user.id
     }
   })
