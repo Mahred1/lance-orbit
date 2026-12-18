@@ -65,6 +65,13 @@ export function ProjectCreateModal({
             </DialogDescription>
           </DialogHeader>
           <FieldGroup>
+            {/* General error */}
+            {values?.message?.error?.length ? (
+              <p className="text-red-600" role="alert">
+                {values.message.error}
+              </p>
+            ) : null}
+
             {/* Name field */}
             <Field
               data-invalid={values?.message?.name?.length ? "true" : "false"}

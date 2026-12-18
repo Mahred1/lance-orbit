@@ -40,7 +40,7 @@ const createProject = async (
   if (!session) {
     return {
       success: "false",
-      message: { Error: "not authorized to create projects" },
+      message: { error: "not authorized to create projects" },
     }
   }
 
