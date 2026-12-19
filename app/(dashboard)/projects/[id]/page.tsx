@@ -56,7 +56,7 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
 
       <section className="flex w-full flex-col items-start gap-8">
         <TitleButton
-          title={`Milestones (${project?.milestones.filter((m) => m.done).length}/${project?.milestones.length})`}
+          title={`Milestones (${project?.milestones.filter((m) => m.done).length ?? 0}/${project?.milestones.length??0})`}
         >
           <CreateMilestoneModal />
         </TitleButton>
