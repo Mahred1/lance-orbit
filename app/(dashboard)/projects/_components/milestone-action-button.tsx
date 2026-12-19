@@ -4,6 +4,7 @@ import { cn } from "cn"
 import { CircleCheck, Trash, Undo2 } from "lucide-react"
 import { useParams } from "next/navigation"
 import completeMilestone from "../actions/complete-milestone"
+import undoMilestone from "../actions/undo-milestone"
 
 type MilestoneActionProps = {
   type: "remove" | "undo" | "complete"
@@ -42,6 +43,10 @@ const MilestoneActionButton = ({
     switch (type) {
       case 'complete':
         await completeMilestone(projectId,milestoneId)
+        break;
+    
+      case 'undo':
+        await undoMilestone(projectId,milestoneId)
         break;
     
       default:

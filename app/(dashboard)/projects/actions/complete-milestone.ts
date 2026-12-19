@@ -21,7 +21,7 @@ const completeMilestone =async(projectId:string,milestoneId:string):Promise<Acti
       if (!session) {
         return {
           success: "false",
-          message: { error: "You are't authorized to create a message" },
+          message: { error: "You are't authorized to complete a milestone" },
         }
       }
 
