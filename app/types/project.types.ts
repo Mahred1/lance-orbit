@@ -1,7 +1,7 @@
 import { Prisma } from "@/src/generated/prisma/client"
 
 export const projectSelect = {
-  id:true,
+  id: true,
   name: true,
   description: true,
   createdAt: true,
@@ -12,7 +12,7 @@ export const projectSelect = {
   },
   client: {
     select: {
-      id:true,
+      id: true,
       name: true,
     },
   },
@@ -49,10 +49,7 @@ export const projectDetailSelect = {
       description: true,
       done: true,
     },
-    orderBy: [
-      {done:'desc'},
-      {createdAt: "asc"}
-    ],
+    orderBy: [{ done: "desc" },{updatedAt:"asc"}, { createdAt: "desc" }],
   },
   updates: {
     select: {
@@ -77,11 +74,11 @@ export const projectDetailSelect = {
       paidAt: "desc",
     },
   },
-  budget:{
-    select:{
-      totalAmount:true
-    }
-  }
+  budget: {
+    select: {
+      totalAmount: true,
+    },
+  },
 } satisfies Prisma.ProjectSelect
 
 export type ProjectDetail = Prisma.ProjectGetPayload<{
