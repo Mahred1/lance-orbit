@@ -28,3 +28,15 @@ export const createMilestoneSchema = z.object({
   done: z.boolean().default(false),
   projectId: z.string("error occured"),
 })
+
+export const createPaymentSchema = z.object({
+  amount: z.coerce
+    .number({ error: "Amount must be a valid number." })
+    .int("Amount must be a whole number.")
+    .positive("Amount must be greater than zero."),
+  note: z
+    .string()
+    .max(500, "Note must be at most 500 characters.")
+    .optional(),
+  projectId: z.string("error occured").min(1, "Project id is required."),
+})

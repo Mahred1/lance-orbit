@@ -14,6 +14,7 @@ import { getProject } from "@/app/data/project/get-project"
 import { calculatePaidAmount } from "../utils/calculate-paid-amount"
 import { CreateMilestoneModal } from "../_components/create-milestone-modal"
 import { CreateMessageModal } from "../_components/create-message-modal"
+import { CreatePaymentModal } from "../_components/create-payment-modal"
 import { notFound } from "next/navigation"
 
 const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
@@ -89,9 +90,7 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
       <section className="flex w-full flex-col items-start gap-8">
         {/*Header Section*/}
         <TitleButton title="Payments">
-          <AddButton text="Add">
-            <Plus />
-          </AddButton>
+          <CreatePaymentModal />
         </TitleButton>
 
         {/* Payment summary */}
@@ -112,12 +111,12 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
 
           {/* payments */}
           <ul className="mt-8 flex flex-col items-center gap-2">
-            {project?.payments.map(({ id, currency, amount }) => {
+            {project?.payments.map(({ id, currency, amount, note }) => {
               return (
                 <li key={id} className="w-[95%]">
                   <ResourceItem
-                    title="MVP Builds"
-                    description={`${currency} ${amount}`}
+                    title={`${currency} ${amount}`}
+                    description={note ?? ""}
                   />
                 </li>
               )
