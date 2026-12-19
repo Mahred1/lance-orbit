@@ -24,12 +24,12 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
   const path = (await params).id
   const project = await getProject(path)
 
-  if(!project) notFound()
+  if (!project) notFound()
   const messages = project?.messages ?? []
 
   const budget = project?.budget?.totalAmount ?? 0
   const paidAmount = project ? calculatePaidAmount(project?.payments) : 0
-  const unpaidAmount = budget - paidAmount
+  const unpaidAmount = budget > paidAmount ? budget - paidAmount : 0
 
   return (
     <div className="flex flex-col items-start gap-8 px-8">
@@ -62,7 +62,7 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
 
       <section className="flex w-full flex-col items-start gap-8">
         <TitleButton
-          title={`Milestones (${project?.milestones.filter((m) => m.done).length ?? 0}/${project?.milestones.length??0})`}
+          title={`Milestones (${project?.milestones.filter((m) => m.done).length ?? 0}/${project?.milestones.length ?? 0})`}
         >
           <CreateMilestoneModal />
         </TitleButton>
