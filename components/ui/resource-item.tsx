@@ -4,9 +4,15 @@ import type { ReactNode } from "react"
 type ResourceItemProps = {
   title: string
   description: string
+  editAction?: ReactNode
   deleteAction?: ReactNode
 }
-const ResourceItem = ({ title, description, deleteAction }: ResourceItemProps) => {
+const ResourceItem = ({
+  title,
+  description,
+  editAction,
+  deleteAction,
+}: ResourceItemProps) => {
   return (
     <div
       className={cn(
@@ -22,11 +28,13 @@ const ResourceItem = ({ title, description, deleteAction }: ResourceItemProps) =
       </div>
       {/* actions */}
       <div className="flex gap-4">
-        <button className="flex flex-col items-start">
-          {/* <Pencil className="size-6 stroke-1" /> */}
-          <SquarePen  className="size-6 stroke-1"/>
-          <span className="text-lo-xs">Edit</span>
-        </button>
+        {editAction ?? (
+          <button className="flex flex-col items-start cursor-pointer">
+            {/* <Pencil className="size-6 stroke-1" /> */}
+            <SquarePen className="size-6 stroke-1" />
+            <span className="text-lo-xs">Edit</span>
+          </button>
+        )}
         {deleteAction ?? (
           <button className="flex flex-col items-center cursor-pointer">
             <Trash className="size-6 stroke-rose-600 stroke-1" />
