@@ -6,6 +6,17 @@ import { useParams } from "next/navigation"
 import completeMilestone from "../actions/complete-milestone"
 import undoMilestone from "../actions/undo-milestone"
 import removeMilestone from "../actions/remove-milestone"
+import { useState } from "react"
+import { ActionReturn } from "@/app/types/actions.types"
+import { toast } from "sonner"
+
+type MilestoneActionResult = ActionReturn<{
+  id: string
+  description: string | null
+  title: string
+  done: boolean
+  projectId: string
+}>
 
 type MilestoneActionProps = {
   type: "remove" | "undo" | "complete"
@@ -34,32 +45,48 @@ const MilestoneActionButton = ({
   type,
   id: milestoneId,
 }: MilestoneActionProps) => {
+  const [isPending, setIsPending] = useState(false)
 
-
+  const [result, setResult] = useState<MilestoneActionResult | null>(null)
   const { id } = useParams()
   const projectId = id?.toString() ?? ""
 
-   async function handleMilestoneAction(){
+  async function handleMilestoneAction() {
+    try {
+      setIsPending(true)
+      let response: MilestoneActionResult
+      switch (type) {
+        case "complete":
+          response = await completeMilestone(projectId, milestoneId)
+          break
 
-    switch (type) {
-      case 'complete':
-        await completeMilestone(projectId,milestoneId)
-        break;
-    
-      case 'undo':
-        await undoMilestone(projectId,milestoneId)
-        break;
-      case 'remove':
-        await removeMilestone(projectId,milestoneId)
-        break;
-    
-      default:
-          throw new Error(`Unknown type: ${type}`);
-        break;
+        case "undo":
+          response = await undoMilestone(projectId, milestoneId)
+          break
+
+        case "remove":
+          response = await removeMilestone(projectId, milestoneId)
+          break
+
+        default:
+          console.error("Unknown type!")
+          return
+      }
+      setResult(response)
+      if (response.success === "true") {
+        toast.success(response.message)
+      } else {
+        toast.error(response.message.error)
+      }
+    } catch {
+      toast.error("An error occured.")
+    } finally {
+      setIsPending(false)
     }
   }
   return (
     <Button
+    disabled={isPending}
       onClick={() => handleMilestoneAction()}
       className={cn(
         actionConfig[type].style,
