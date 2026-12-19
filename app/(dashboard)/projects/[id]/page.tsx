@@ -14,11 +14,14 @@ import { getProject } from "@/app/data/project/get-project"
 import { calculatePaidAmount } from "../utils/calculate-paid-amount"
 import { CreateMilestoneModal } from "../_components/create-milestone-modal"
 import { CreateMessageModal } from "../_components/create-message-modal"
+import { notFound } from "next/navigation"
 
 const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
   await requireAuth()
   const path = (await params).id
   const project = await getProject(path)
+
+  if(!project) notFound()
   const messages = project?.messages ?? []
 
   const budget = project?.budget?.totalAmount ?? 0
