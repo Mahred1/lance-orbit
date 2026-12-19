@@ -15,6 +15,7 @@ import { calculatePaidAmount } from "../utils/calculate-paid-amount"
 import { CreateMilestoneModal } from "../_components/create-milestone-modal"
 import { CreateMessageModal } from "../_components/create-message-modal"
 import { CreatePaymentModal } from "../_components/create-payment-modal"
+import { DeletePaymentModal } from "../_components/delete-payment-modal"
 import { notFound } from "next/navigation"
 
 const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
@@ -117,6 +118,7 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
                   <ResourceItem
                     title={`${currency} ${amount}`}
                     description={note ?? ""}
+                    deleteAction={<DeletePaymentModal paymentId={id} />}
                   />
                 </li>
               )

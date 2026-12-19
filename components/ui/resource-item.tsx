@@ -1,10 +1,12 @@
 import { cn } from "cn"
 import { SquarePen, Trash } from "lucide-react"
+import type { ReactNode } from "react"
 type ResourceItemProps = {
   title: string
   description: string
+  deleteAction?: ReactNode
 }
-const ResourceItem = ({ title, description }: ResourceItemProps) => {
+const ResourceItem = ({ title, description, deleteAction }: ResourceItemProps) => {
   return (
     <div
       className={cn(
@@ -25,10 +27,12 @@ const ResourceItem = ({ title, description }: ResourceItemProps) => {
           <SquarePen  className="size-6 stroke-1"/>
           <span className="text-lo-xs">Edit</span>
         </button>
-        <button className="flex flex-col items-center">
-          <Trash className="size-6 stroke-rose-600 stroke-1" />
-          <span className="text-lo-xs text-rose-600">Delete</span>
-        </button>
+        {deleteAction ?? (
+          <button className="flex flex-col items-center cursor-pointer">
+            <Trash className="size-6 stroke-rose-600 stroke-1" />
+            <span className="text-lo-xs text-rose-600">Delete</span>
+          </button>
+        )}
       </div>
     </div>
   )
