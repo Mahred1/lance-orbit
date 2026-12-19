@@ -6,23 +6,28 @@ import "server-only"
 
 
 export async function getClients(): Promise<ClientListItem[]> {
-  // ge the session
-  const session = await auth.api.getSession({
-    headers: await headers(), 
-  })
+  try {
+    // ge the session
+    const session = await auth.api.getSession({
+      headers: await headers(),
+    })
 
-  //verify if the session exists
-  if (!session) throw new Error("Not authorized to fetch Clients")
+    //verify if the session exists
+    if (!session) throw new Error("Not authorized to fetch Clients")
 
-  const clients = prisma.client.findMany({
-    select: clientSelect,
-    where: {
-     ownerId: session.user.id
-    },
-    orderBy: {
-      createdAt: "desc",
-    },
-  })
+    const clients = await prisma.client.findMany({
+      select: clientSelect,
+      where: {
+        ownerId: session.user.id,
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+    })
 
-  return clients
+    return clients
+  } catch (error) {
+    console.error("Failed to fetch clients:", error)
+    throw new Error("Failed to fetch clients.")
+  }
 }

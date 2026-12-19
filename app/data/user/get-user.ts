@@ -1,9 +1,14 @@
 import { auth } from "@/lib/auth"
 import { headers } from "next/headers"
 
-export  const getSession=async()=>{
+export const getSession = async () => {
+  try {
     const session = await auth.api.getSession({ headers: await headers() })
     return session
+  } catch (error) {
+    console.error("Failed to fetch session:", error)
+    throw new Error("Failed to fetch session.")
+  }
 }
 
 

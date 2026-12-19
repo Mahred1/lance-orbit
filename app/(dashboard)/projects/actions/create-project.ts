@@ -14,7 +14,7 @@ const createProject = async (
     description: string | null
     clientId: string
     ownerId: string
-    budget:number
+    budget: number
   }> | null,
   formdata: FormData
 ): Promise<
@@ -23,80 +23,83 @@ const createProject = async (
     description: string | null
     clientId: string
     ownerId: string
-    budget:number
+    budget: number
   }>
 > => {
-  const name = formdata.get("name") as string
-  const description = formdata.get("description") as string
-  const clientId = formdata.get("client") as string
-  const budget = Number(formdata.get("budget"))
+  try {
+    const name = formdata.get("name") as string
+    const description = formdata.get("description") as string
+    const clientId = formdata.get("client") as string
+    const budget = Number(formdata.get("budget"))
 
- 
+    const session = await auth.api.getSession({
+      headers: await headers(),
+    })
 
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  })
-
-  if (!session) {
-    return {
-      success: "false",
-      message: { error: "not authorized to create projects" },
-    }
-  }
-
-  const validatedSchema = createProjectSchema.safeParse({
-    name,
-    description,
-    clientId,
-    budget,
-  })
-
-  if (!validatedSchema.success) {
-
-    const fieldErrors = validatedSchema.error.flatten().fieldErrors
-
-    const messages: Record<string, string> = {}
-
-    for (const [fieldName, fieldError] of Object.entries(fieldErrors)) {
-      if (fieldError?.length > 0) messages[fieldName] = fieldError[0]
+    if (!session) {
+      return {
+        success: "false",
+        message: { error: "not authorized to create projects" },
+      }
     }
 
-    return {
-      success: "false",
-      message: messages,
+    const validatedSchema = createProjectSchema.safeParse({
+      name,
+      description,
+      clientId,
+      budget,
+    })
+
+    if (!validatedSchema.success) {
+      const fieldErrors = validatedSchema.error.flatten().fieldErrors
+
+      const messages: Record<string, string> = {}
+
+      for (const [fieldName, fieldError] of Object.entries(fieldErrors)) {
+        if (fieldError?.length > 0) messages[fieldName] = fieldError[0]
+      }
+
+      return {
+        success: "false",
+        message: messages,
+        data: {
+          name,
+          description,
+          clientId,
+          ownerId: "",
+          budget,
+        },
+      }
+    }
+
+    const project = await prisma.project.create({
       data: {
         name,
         description,
         clientId,
-        ownerId: "",
-        budget
+        ownerId: session.user.id,
+        budget: {
+          create: {
+            currency: "USD",
+            totalAmount: budget,
+            paymentMethod: "CASH",
+          },
+        },
       },
+    })
+    revalidatePath(ROUTES.PROJECTS)
+
+    return {
+      success: "true",
+      data: { ...project, budget },
+      message: "Project Created",
     }
-  }
-
-  const project = await prisma.project.create({
-    data: {
-      name,
-      description,
-      clientId,
-      ownerId: session.user.id,
-      budget:{
-        create:{
-          currency:'USD',
-          totalAmount:budget,
-          paymentMethod:'CASH'
-
-        }
-      }
-    },
-    
-  })
-  revalidatePath(ROUTES.PROJECTS)
-
-  return {
-    success: "true",
-    data: {...project,budget},
-    message: "Project Created",
+  } catch (error) {
+    console.error("Failed to create project:", error)
+    return {
+      success: "false",
+      message: { error: "Failed to create project. Please try again." },
+    }
   }
 }
 

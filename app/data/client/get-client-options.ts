@@ -5,22 +5,27 @@ import { headers } from "next/headers"
 import "server-only"
 
 export async function getClientOptions(): Promise<ClientOptions[]> {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  })
+  try {
+    const session = await auth.api.getSession({
+      headers: await headers(),
+    })
 
-  const clientOptions = prisma.client.findMany({
-    where: {
-      ownerId: session?.user.id,
-    },
-    select: {
-      id: true,
-      name: true,
-    },
-    orderBy: {
-      createdAt: "desc",
-    },
-  })
+    const clientOptions = await prisma.client.findMany({
+      where: {
+        ownerId: session?.user.id,
+      },
+      select: {
+        id: true,
+        name: true,
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+    })
 
-  return clientOptions
+    return clientOptions
+  } catch (error) {
+    console.error("Failed to fetch client options:", error)
+    throw new Error("Failed to fetch client options.")
+  }
 }

@@ -6,24 +6,29 @@ import { headers } from "next/headers"
 
 
 export const getProjects = async (): Promise<ProjectListItems[]> => {
-  // ge the session
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  })
+  try {
+    // ge the session
+    const session = await auth.api.getSession({
+      headers: await headers(),
+    })
 
-  //verify if the session exists
-  if (!session) throw new Error("Not authorized to fetch projects")
+    //verify if the session exists
+    if (!session) throw new Error("Not authorized to fetch projects")
 
-  //fetch projects
-  const projects = await prisma.project.findMany({
-    select: projectSelect,
-    where: {
-      ownerId: session?.user.id,
-    },
-    orderBy:{
-      createdAt:'desc'
-    }
-  })
+    //fetch projects
+    const projects = await prisma.project.findMany({
+      select: projectSelect,
+      where: {
+        ownerId: session?.user.id,
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+    })
 
-  return projects
+    return projects
+  } catch (error) {
+    console.error("Failed to fetch projects:", error)
+    throw new Error("Failed to fetch projects.")
+  }
 }
