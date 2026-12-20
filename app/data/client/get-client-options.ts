@@ -1,14 +1,13 @@
 import { ClientOptions } from "@/app/types/client.types"
-import { auth } from "@/lib/auth"
+import { getSession } from "@/app/data/user/get-user"
 import { prisma } from "@/lib/prisma"
-import { headers } from "next/headers"
 import "server-only"
 
 export async function getClientOptions(): Promise<ClientOptions[]> {
   try {
-    const session = await auth.api.getSession({
-      headers: await headers(),
-    })
+    const session = await getSession()
+
+    if(!session) throw new Error("Not authorized")
 
     const clientOptions = await prisma.client.findMany({
       where: {

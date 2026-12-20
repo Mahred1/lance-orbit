@@ -1,9 +1,8 @@
 "use server"
 
 import { ActionReturn } from "@/app/types/actions.types"
-import { auth } from "@/lib/auth"
+import { getSession } from "@/app/data/user/get-user"
 import { prisma } from "@/lib/prisma"
-import { headers } from "next/headers"
 import { createUpdateSchema } from "../schema"
 import { revalidatePath } from "next/cache"
 import { ROUTES } from "@/app/constants/routes"
@@ -23,9 +22,7 @@ const createUpdate = async (
   }>
 > => {
   try {
-    const session = await auth.api.getSession({
-      headers: await headers(),
-    })
+    const session = await getSession()
 
     if (!session) {
       return {

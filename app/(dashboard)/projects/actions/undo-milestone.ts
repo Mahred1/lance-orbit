@@ -1,10 +1,9 @@
 'use server'
 import { ROUTES } from "@/app/constants/routes"
 import { ActionReturn } from "@/app/types/actions.types"
-import { auth } from "@/lib/auth"
+import { getSession } from "@/app/data/user/get-user"
 import { prisma } from "@/lib/prisma"
 import { revalidatePath } from "next/cache"
-import { headers } from "next/headers"
 
 const undoMilestone = async (
   projectId: string,
@@ -19,9 +18,7 @@ const undoMilestone = async (
   }>
 > => {
   try {
-    const session = await auth.api.getSession({
-      headers: await headers(),
-    })
+    const session = await getSession()
 
     if (!session) {
       return {

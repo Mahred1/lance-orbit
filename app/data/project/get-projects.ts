@@ -1,16 +1,13 @@
 import 'server-only'
 import { ProjectListItems, projectSelect } from "@/app/types/project.types"
-import { auth } from "@/lib/auth"
+import { getSession } from "@/app/data/user/get-user"
 import { prisma } from "@/lib/prisma"
-import { headers } from "next/headers"
 
 
 export const getProjects = async (): Promise<ProjectListItems[]> => {
   try {
     // ge the session
-    const session = await auth.api.getSession({
-      headers: await headers(),
-    })
+    const session = await getSession()
 
     //verify if the session exists
     if (!session) throw new Error("Not authorized to fetch projects")

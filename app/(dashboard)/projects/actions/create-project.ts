@@ -1,10 +1,9 @@
 "use server"
 
 import { ActionReturn } from "@/app/types/actions.types"
-import { auth } from "@/lib/auth"
+import { getSession } from "@/app/data/user/get-user"
 import { prisma } from "@/lib/prisma"
 import { revalidatePath } from "next/cache"
-import { headers } from "next/headers"
 import { createProjectSchema } from "../schema"
 import { ROUTES } from "@/app/constants/routes"
 
@@ -32,9 +31,7 @@ const createProject = async (
     const clientId = formdata.get("client") as string
     const budget = Number(formdata.get("budget"))
 
-    const session = await auth.api.getSession({
-      headers: await headers(),
-    })
+    const session = await getSession()
 
     if (!session) {
       return {

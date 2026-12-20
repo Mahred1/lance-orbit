@@ -1,5 +1,3 @@
-import { headers } from "next/headers"
-import { auth } from "./auth"
 import { redirect, unstable_rethrow } from "next/navigation"
 import { ROUTES } from "@/app/constants/routes"
 import { getSession } from "@/app/data/user/get-user"
@@ -21,7 +19,7 @@ export const requireAuth = async () => {
 
 export const requireGuest = async () => {
   try {
-    const session = await auth.api.getSession({ headers: await headers() })
+    const session = await getSession()
     if (session) {
       redirect(ROUTES.DASHBOARD)
     }
