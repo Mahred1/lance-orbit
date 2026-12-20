@@ -49,3 +49,27 @@ export const deletePaymentSchema = z.object({
 export const editPaymentSchema = createPaymentSchema.extend({
   paymentId: z.string("error occured").min(1, "Payment id is required."),
 })
+
+export const createUpdateSchema = z.object({
+  title: z
+    .string("Title can't be empty.")
+    .trim()
+    .min(1, "Title can't be empty.")
+    .min(3, "Title must be atleast three characters long.")
+    .max(100, "Title must be at most 100 characters."),
+  description: z
+    .string()
+    .trim()
+    .max(1000, "Description must be at most 1000 characters.")
+    .optional(),
+  projectId: z.string("error occured").min(1, "Project id is required."),
+})
+
+export const editUpdateSchema = createUpdateSchema.extend({
+  updateId: z.string("error occured").min(1, "Update id is required."),
+})
+
+export const deleteUpdateSchema = z.object({
+  updateId: z.string("error occured").min(1, "Update id is required."),
+  projectId: z.string("error occured").min(1, "Project id is required."),
+})

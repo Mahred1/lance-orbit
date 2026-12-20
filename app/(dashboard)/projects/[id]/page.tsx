@@ -1,7 +1,5 @@
-import AddButton from "@/components/ui/add-button"
 import PageHeader from "@/components/ui/page-header"
 import TitleButton from "@/components/ui/title-button"
-import { Plus } from "lucide-react"
 import ProjectBreadcrumb from "../_components/project-breadcrumb"
 import MessageCard from "../_components/message-card"
 import MilestoneCard from "../_components/milestone-card"
@@ -17,6 +15,9 @@ import { CreateMessageModal } from "../_components/create-message-modal"
 import { CreatePaymentModal } from "../_components/create-payment-modal"
 import { DeletePaymentModal } from "../_components/delete-payment-modal"
 import { EditPaymentModal } from "../_components/edit-payment-modal"
+import { DeleteUpdateModal } from "../_components/delete-update-modal"
+import { EditUpdateModal } from "../_components/edit-update-modal"
+import { CreateUpdateModal } from "../_components/create-update-modal"
 import { notFound } from "next/navigation"
 
 const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
@@ -139,9 +140,7 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
       <section className="flex w-full flex-col items-start gap-8">
         {/*Header Section*/}
         <TitleButton title="Project Updates">
-          <AddButton text="Add">
-            <Plus />
-          </AddButton>
+          <CreateUpdateModal />
         </TitleButton>
 
         {/* Updates*/}
@@ -158,7 +157,18 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
             {project?.updates.map(({ id, title, description }) => {
               return (
                 <li key={id} className="w-[95%]">
-                  <ResourceItem title={title} description={description ?? ""} />
+                  <ResourceItem
+                    title={title}
+                    description={description ?? ""}
+                    editAction={
+                      <EditUpdateModal
+                        updateId={id}
+                        title={title}
+                        description={description}
+                      />
+                    }
+                    deleteAction={<DeleteUpdateModal updateId={id} />}
+                  />
                 </li>
               )
             })}
