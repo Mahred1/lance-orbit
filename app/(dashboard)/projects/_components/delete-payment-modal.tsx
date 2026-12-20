@@ -37,7 +37,7 @@ export function DeletePaymentModal({ paymentId }: { paymentId: string }) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         render={
-          <button type="button" className="flex flex-col items-center">
+          <button type="button" className="flex flex-col items-center cursor-pointer">
             <Trash className="size-6 stroke-rose-600 stroke-1" />
             <span className="text-lo-xs text-rose-600">Delete</span>
           </button>

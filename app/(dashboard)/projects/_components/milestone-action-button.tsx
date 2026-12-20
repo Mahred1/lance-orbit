@@ -90,7 +90,7 @@ const MilestoneActionButton = ({
       onClick={() => handleMilestoneAction()}
       className={cn(
         actionConfig[type].style,
-        "flex items-center gap-1 rounded-full border px-4 py-2"
+        "flex items-center gap-1 cursor-pointer rounded-full border px-4 py-2"
       )}
     >
       {actionConfig[type].icon}

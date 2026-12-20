@@ -52,7 +52,10 @@ export function EditPaymentModal({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         render={
-          <button type="button" className="flex flex-col items-start">
+          <button
+            type="button"
+            className="flex cursor-pointer flex-col items-start"
+          >
             <SquarePen className="size-6 stroke-1" />
             <span className="text-lo-xs">Edit</span>
           </button>

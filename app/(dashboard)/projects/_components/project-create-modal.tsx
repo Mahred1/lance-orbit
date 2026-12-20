@@ -50,7 +50,7 @@ export function ProjectCreateModal({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         render={
-          <AddButton text="Create">
+          <AddButton text="Project">
             <Plus className="stroke-1" />
           </AddButton>
         }
