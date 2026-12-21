@@ -73,3 +73,7 @@ export const deleteUpdateSchema = z.object({
   updateId: z.string("error occured").min(1, "Update id is required."),
   projectId: z.string("error occured").min(1, "Project id is required."),
 })
+
+export const createClientPortalSchema = z.object({
+  projectId: z.string("error occured").min(1, "Project id is required."),
+})

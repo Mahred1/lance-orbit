@@ -80,7 +80,7 @@ model Verification {
 model Client {
   id String @id @default(cuid())
   name String
-  email String @unique
+  email String
   ownerId String
   owner User @relation(fields: [ownerId],references: [id])
   projects Project[]
@@ -131,7 +131,7 @@ model clientPortal {
   project Project @relation(fields: [projectId],references: [id],onDelete:Cascade)
   isActive Boolean @default(true)
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  updatedAt DateTime? @updatedAt
 }
 model projectUpdate {
   id String @id @default(cuid())
