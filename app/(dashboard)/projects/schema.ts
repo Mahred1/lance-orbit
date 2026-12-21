@@ -77,3 +77,11 @@ export const deleteUpdateSchema = z.object({
 export const createClientPortalSchema = z.object({
   projectId: z.string("error occured").min(1, "Project id is required."),
 })
+
+export const updatePortalSchema = z.object({
+  portalId: z.string("error occured").min(1, "Portal id is required."),
+  projectId: z.string("error occured").min(1, "Project id is required."),
+  isActive: z
+    .enum(["true", "false"], "Portal access must be either true or false.")
+    .transform((value) => value === "true"),
+})
