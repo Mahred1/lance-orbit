@@ -80,7 +80,7 @@ model Verification {
 model Client {
   id String @id @default(cuid())
   name String
-  email String
+  email String @unique
   ownerId String
   owner User @relation(fields: [ownerId],references: [id])
   projects Project[]
