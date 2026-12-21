@@ -20,6 +20,7 @@ import ProjectBreadcrumb from "../_components/project-breadcrumb"
 import SummaryMetrics from "../_components/summary-metrics"
 import { calculatePaidAmount } from "../utils/calculate-paid-amount"
 import { cn } from "cn"
+import ClietnPortalConfig from "../_components/client-portal-conig"
 
 const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
   await requireAuth()
@@ -183,9 +184,13 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
         <TitleButton title="Client Portal"></TitleButton>
 
         {/* create Link */}
-       
-          <CreateClientPortal  className={`${cn(project.clientPortal ?"hidden":"visible")}`} projectId={project.id}/>
-      
+
+        <CreateClientPortal
+          className={`${cn(project.clientPortal ? "hidden" : "visible")}`}
+          projectId={project.id}
+        />
+
+        {project.clientPortal && <ClietnPortalConfig projectName={project.name} clientPortal={project.clientPortal} />}
       </section>
     </div>
   )

@@ -10,5 +10,6 @@ export const ROUTES = {
   INVOICES: '/invoices',
    SETTING:'/setting',
   SUPPORT:'/support',
+  PORTAL:(path:string)=> `portal/${path}`
   
 } as const 
