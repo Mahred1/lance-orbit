@@ -1,24 +1,25 @@
+import { getProject } from "@/app/data/project/get-project"
+import FilterSelect from "@/components/ui/filter-select"
 import PageHeader from "@/components/ui/page-header"
+import ResourceItem from "@/components/ui/resource-item"
 import TitleButton from "@/components/ui/title-button"
-import ProjectBreadcrumb from "../_components/project-breadcrumb"
+import { requireAuth } from "@/lib/dal"
+import { notFound } from "next/navigation"
+import { CreateMessageModal } from "../_components/create-message-modal"
+import { CreateMilestoneModal } from "../_components/create-milestone-modal"
+import { CreatePaymentModal } from "../_components/create-payment-modal"
+import CreateClientPortal from "../_components/create-portal"
+import { CreateUpdateModal } from "../_components/create-update-modal"
+import { DeletePaymentModal } from "../_components/delete-payment-modal"
+import { DeleteUpdateModal } from "../_components/delete-update-modal"
+import { EditPaymentModal } from "../_components/edit-payment-modal"
+import { EditUpdateModal } from "../_components/edit-update-modal"
 import MessageCard from "../_components/message-card"
 import MilestoneCard from "../_components/milestone-card"
+import ProjectBreadcrumb from "../_components/project-breadcrumb"
 import SummaryMetrics from "../_components/summary-metrics"
-import FilterSelect from "@/components/ui/filter-select"
-import ResourceItem from "@/components/ui/resource-item"
-import { Button } from "@/components/ui/button"
-import { requireAuth } from "@/lib/dal"
-import { getProject } from "@/app/data/project/get-project"
 import { calculatePaidAmount } from "../utils/calculate-paid-amount"
-import { CreateMilestoneModal } from "../_components/create-milestone-modal"
-import { CreateMessageModal } from "../_components/create-message-modal"
-import { CreatePaymentModal } from "../_components/create-payment-modal"
-import { DeletePaymentModal } from "../_components/delete-payment-modal"
-import { EditPaymentModal } from "../_components/edit-payment-modal"
-import { DeleteUpdateModal } from "../_components/delete-update-modal"
-import { EditUpdateModal } from "../_components/edit-update-modal"
-import { CreateUpdateModal } from "../_components/create-update-modal"
-import { notFound } from "next/navigation"
+import { cn } from "cn"
 
 const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
   await requireAuth()
@@ -33,7 +34,7 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
   const unpaidAmount = budget > paidAmount ? budget - paidAmount : 0
 
   return (
-    <div className="flex flex-col items-start gap-8 px-8">
+    <div className="flex flex-col items-start gap-8 px-8 pb-10">
       {/* Breadcrum and Heading */}
       <div className="flex flex-col gap-1.5">
         {/* Bread crumb */}
@@ -182,8 +183,9 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
         <TitleButton title="Client Portal"></TitleButton>
 
         {/* create Link */}
-
-        <Button className="rounded-sm px-6 py-3">New Portal</Button>
+       
+          <CreateClientPortal  className={`${cn(project.clientPortal ?"hidden":"visible")}`} projectId={project.id}/>
+      
       </section>
     </div>
   )
