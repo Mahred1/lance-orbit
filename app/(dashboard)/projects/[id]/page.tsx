@@ -20,7 +20,7 @@ import ProjectBreadcrumb from "../_components/project-breadcrumb"
 import SummaryMetrics from "../_components/summary-metrics"
 import { calculatePaidAmount } from "../utils/calculate-paid-amount"
 import { cn } from "cn"
-import ClietnPortalConfig from "../_components/client-portal-conig"
+import ClietnPortalConfig from "../_components/client-portal-config"
 
 const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
   await requireAuth()

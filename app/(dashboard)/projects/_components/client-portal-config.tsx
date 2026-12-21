@@ -1,13 +1,13 @@
 "use client"
 import { ROUTES } from "@/app/constants/routes"
 import { ClientPortalItem } from "@/app/types/project.types"
-import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import TitleButton from "@/components/ui/title-button"
 import { cn } from "cn"
 import { Copy, ExternalLink } from "lucide-react"
 import Link from "next/link"
 import { toast } from "sonner"
+import { DeleteClientPortalModal } from "./delete-client-portal-modal"
 
 type ClientPortalConfigProps = {
   clientPortal: ClientPortalItem
@@ -78,9 +78,7 @@ const ClientPortalConfig = ({
 
         {/* Danger zone */}
         <div className="mt-4 flex justify-end border-t border-gray-200 pt-4">
-          <Button className="cursor-pointer rounded-full" variant="destructive">
-            Delete
-          </Button>
+          <DeleteClientPortalModal portalId={clientPortal.id} />
         </div>
       </div>
     </div>
