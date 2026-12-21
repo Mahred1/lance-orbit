@@ -14,6 +14,12 @@ const createProject = async (
     clientId: string
     ownerId: string
     budget: number
+    clientPortal: {
+      id: string
+      token: string
+      projectId: string
+      isActive: boolean
+    } | null
   }> | null,
   formdata: FormData
 ): Promise<
@@ -23,6 +29,12 @@ const createProject = async (
     clientId: string
     ownerId: string
     budget: number
+    clientPortal: {
+      id: string
+      token: string
+      projectId: string
+      isActive: boolean
+    } | null
   }>
 > => {
   try {
@@ -65,6 +77,7 @@ const createProject = async (
           clientId,
           ownerId: "",
           budget,
+          clientPortal: null,
         },
       }
     }
@@ -88,7 +101,7 @@ const createProject = async (
 
     return {
       success: "true",
-      data: { ...project, budget },
+      data: { ...project, budget, clientPortal: null },
       message: "Project Created",
     }
   } catch (error) {

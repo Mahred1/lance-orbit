@@ -1,5 +1,16 @@
 import { Prisma } from "@/src/generated/prisma/client"
 
+export const clientPortalSelect = {
+  id: true,
+  token: true,
+  projectId: true,
+  isActive: true,
+} satisfies Prisma.clientPortalSelect
+
+export type ClientPortalItem = Prisma.clientPortalGetPayload<{
+  select: typeof clientPortalSelect
+}>
+
 export const projectSelect = {
   id: true,
   name: true,
@@ -16,6 +27,9 @@ export const projectSelect = {
       name: true,
     },
   },
+  clientPortal: {
+    select: clientPortalSelect,
+  },
 } satisfies Prisma.ProjectSelect
 
 export type ProjectListItems = Prisma.ProjectGetPayload<{
@@ -31,6 +45,9 @@ export const projectDetailSelect = {
     select: {
       name: true,
     },
+  },
+  clientPortal: {
+    select: clientPortalSelect,
   },
   messages: {
     select: {
