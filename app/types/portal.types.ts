@@ -74,3 +74,7 @@ export const clientPortalSelectWithProject = {
     },
   },
 } satisfies Prisma.clientPortalSelect
+
+export type clientPortalSelectWithProjectItem = Prisma.clientPortalGetPayload<{
+  select: typeof clientPortalSelectWithProject
+}>
