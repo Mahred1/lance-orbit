@@ -3,7 +3,7 @@
 import { ROUTES } from "@/app/constants/routes"
 import { getSession } from "@/app/data/user/get-user"
 import { ActionReturn } from "@/app/types/actions.types"
-import { ClientPortalItem } from "@/app/types/project.types"
+import { ClientPortalItem } from "@/app/types/portal.types"
 import { prisma } from "@/lib/prisma"
 import { revalidatePath } from "next/cache"
 import { updatePortalSchema } from "../schema"

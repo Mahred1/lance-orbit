@@ -1,15 +1,7 @@
 import { Prisma } from "@/src/generated/prisma/client"
+import { clientPortalSelect } from "./portal.types"
 
-export const clientPortalSelect = {
-  id: true,
-  token: true,
-  projectId: true,
-  isActive: true,
-} satisfies Prisma.clientPortalSelect
 
-export type ClientPortalItem = Prisma.clientPortalGetPayload<{
-  select: typeof clientPortalSelect
-}>
 
 export const projectSelect = {
   id: true,
