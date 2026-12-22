@@ -1,7 +1,7 @@
 "use client"
 
 import { ROUTES } from "@/app/constants/routes"
-import { ClientPortalItem } from "@/app/types/project.types"
+import { ClientPortalItem } from "@/app/types/portal.types"
 import { Switch } from "@/components/ui/switch"
 import TitleButton from "@/components/ui/title-button"
 import { cn } from "cn"
