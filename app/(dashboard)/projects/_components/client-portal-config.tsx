@@ -65,7 +65,7 @@ const ClientPortalConfig = ({
               className="inline-flex min-w-0 items-center gap-1.5 text-lo-sm text-gray-600 underline underline-offset-4 transition-colors hover:text-blue-600 focus-visible:rounded-sm focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
               target="_blank"
               rel="noopener noreferrer"
-              href={portalPath}
+              href={portalUrl}
             >
               <span className="truncate">{portalUrl}</span>
             </Link>
