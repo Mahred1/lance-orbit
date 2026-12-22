@@ -28,7 +28,7 @@ const ClientPortalConfig = ({
 
   // Internal route for navigation, full URL for display/copying.
   const portalPath = ROUTES.PORTAL(token)
-  const portalUrl = `${baseUrl.replace(/\/$/, "")}${portalPath}`
+  const portalUrl = `${baseUrl}/${portalPath}`
 
   // Editable local value; `isActive` is the persisted DB value.
   const [toggleAccess, setToggleAccess] = useState(isActive)
