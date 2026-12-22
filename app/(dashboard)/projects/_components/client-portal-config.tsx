@@ -1,4 +1,5 @@
 "use client"
+
 import { ROUTES } from "@/app/constants/routes"
 import { ClientPortalItem } from "@/app/types/project.types"
 import { Switch } from "@/components/ui/switch"
@@ -7,9 +8,10 @@ import { cn } from "cn"
 import { Copy } from "lucide-react"
 import Link from "next/link"
 import { toast } from "sonner"
-import { DeleteClientPortalModal } from "./delete-client-portal-modal"
-import { useState } from "react"
+import { useActionState, useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
+import { DeleteClientPortalModal } from "./delete-client-portal-modal"
+import updateClientPortal from "../actions/update-portal-access"
 
 type ClientPortalConfigProps = {
   clientPortal: ClientPortalItem
@@ -20,14 +22,31 @@ const ClientPortalConfig = ({
   clientPortal,
   projectName,
 }: ClientPortalConfigProps) => {
+  // Strip trailing slash so joining with the route never produces "//".
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? ""
-  const { isActive, token } = clientPortal
+  const { id, projectId, isActive, token } = clientPortal
+
+  // Internal route for navigation, full URL for display/copying.
   const portalPath = ROUTES.PORTAL(token)
   const portalUrl = `${baseUrl.replace(/\/$/, "")}${portalPath}`
 
+  // Editable local value; `isActive` is the persisted DB value.
   const [toggleAccess, setToggleAccess] = useState(isActive)
+  const [state, formAction, isPending] = useActionState(
+    updateClientPortal,
+    null
+  )
 
+  // Only show Save when the switch differs from what's stored.
   const hasChange = toggleAccess !== isActive
+
+  useEffect(() => {
+    if (state?.success === "true") {
+      toast.success(state.message)
+    } else if (state?.success === "false") {
+      toast.error(state.message.error ?? "Failed to update portal access.")
+    }
+  }, [state])
 
   const copyText = async (text: string) => {
     await navigator.clipboard.writeText(text)
@@ -57,6 +76,7 @@ const ClientPortalConfig = ({
             />
           </div>
 
+          {/* Reflects persisted `isActive`, not the unsaved toggle */}
           <span
             className={cn(
               "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-lo-xs font-medium",
@@ -84,19 +104,23 @@ const ClientPortalConfig = ({
           />
         </div>
 
-        {/* delete and save zone */}
+        {/* Save and Delete actions */}
         <div className="mt-4 flex justify-end gap-2 border-t border-gray-200 pt-4">
-        <form action="">
-            <Button type="submit"
-            hidden={!hasChange}
-            className={"cursor-pointer rounded-full border border-gray-200"}
-            variant={"secondary"}
-          >
-            Save
-          </Button>
+          <form action={formAction}>
+            <input type="hidden" name="portalId" value={id} />
+            <input type="hidden" name="projectId" value={projectId} />
+            {/* Schema expects "true"/"false" strings */}
+            <input type="hidden" name="isActive" value={String(toggleAccess)} />
+            <Button
+              type="submit"
+              hidden={!hasChange}
+              className={"cursor-pointer rounded-full border border-gray-200"}
+              variant={"secondary"}
+            >
+              {isPending ? "Saving..." : "Save"}
+            </Button>
+          </form>
 
-        </form>
-        
           <DeleteClientPortalModal portalId={clientPortal.id} />
         </div>
       </div>
